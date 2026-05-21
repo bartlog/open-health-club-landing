@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --emerald-600: #0f766e;
+  --peach-50: #fff7f3;
+}
+
+body{font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+.rounded-xl { border-radius: .75rem }
