@@ -6,10 +6,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        cream: {
+          DEFAULT: '#f8f4f0',
+          dark: '#f0ebe4',
+        },
         peach: {
-          50: '#fff7f3'
-        }
-      }
+          light: '#fde8d8',
+          DEFAULT: '#f4956a',
+          dark: '#e07a4f',
+        },
+        sage: {
+          light: '#d6ede6',
+          DEFAULT: '#7bc4a8',
+          dark: '#5aaa8c',
+        },
+      },
+      fontFamily: {
+        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+        dm: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
     }
   },
   plugins: []

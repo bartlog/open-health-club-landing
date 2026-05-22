@@ -1,34 +1,39 @@
 import React from 'react'
-import { Megaphone, Flask, Brain, Calendar, MessageCircle, Users } from 'lucide-react'
+import { Megaphone, TestTube, Brain, Calendar, MessageCircle, Users } from 'lucide-react'
 
 const features = [
-  { title: 'Sichtbarkeit & Anfragen', text: 'Social-Media-Kampagnen, Content Marketing und Plattform-Sichtbarkeit sollen dir helfen, von passenden Klienten gefunden zu werden – ohne dass du alles allein aufbauen musst.', icon: <Megaphone size={20} /> },
-  { title: 'Vorteile bei Bluttests, DNA-Tests & Mikrobiomtests', text: 'Profitiere perspektivisch von günstigen Konditionen, Partnerangeboten und speziellen Features rund um Labortests, genetische Analysen und Mikrobiomtests – damit du dateninformierter arbeiten kannst.', icon: <Flask size={20} /> },
-  { title: 'Kuratiertes Wissen & AI-Lösungen', text: 'Erhalte Zugang zu kuratiertem Wissen, strukturierten Ressourcen und AI-gestützten Lösungen, die dich bei Recherche, Vorbereitung, Klientenkommunikation und Angebotsentwicklung unterstützen können.', icon: <Brain size={20} /> },
-  { title: 'Administrative Lösungen', text: 'Buchung, Rechnungsstellung, Angebotsverwaltung und organisatorische Abläufe sollen einfacher werden – damit weniger Zeit in Administration und mehr Zeit in wirksames Coaching fließt.', icon: <Calendar size={20} /> },
-  { title: 'Kommunikation & Datenaustausch', text: 'Kommuniziere strukturiert mit deinen Klienten, teile relevante Informationen und begleite Fortschritte in einem professionellen digitalen Rahmen.', icon: <MessageCircle size={20} /> },
-  { title: 'Health Coach Community', text: 'Lerne von anderen Coaches, tausche Erfahrungen aus, unterstütze dich gegenseitig und entwickle gemeinsam bessere Wege für gesunde, informierte und handlungsfähige Klienten.', icon: <Users size={20} /> }
+  { title: 'Sichtbarkeit & Anfragen', text: 'Social-Media-Kampagnen, Content Marketing und Plattform-Sichtbarkeit helfen dir, von passenden Klienten gefunden zu werden – ohne alles allein aufbauen zu müssen.', icon: Megaphone, color: 'peach' },
+  { title: 'Bluttests, DNA-Tests & Mikrobiomtests', text: 'Günstige Partnerkonditionen und spezielle Features rund um Labortests, genetische Analysen und Mikrobiomtests – damit du dateninformierter arbeiten kannst.', icon: TestTube, color: 'sage' },
+  { title: 'Kuratiertes Wissen & AI', text: 'Zugang zu kuratierten Ressourcen und AI-gestützten Lösungen für Recherche, Vorbereitung, Klientenkommunikation und Angebotsentwicklung.', icon: Brain, color: 'peach' },
+  { title: 'Administrative Lösungen', text: 'Buchung, Rechnungsstellung und Angebotsverwaltung einfacher gestalten – damit mehr Zeit in wirksames Coaching fließt.', icon: Calendar, color: 'sage' },
+  { title: 'Kommunikation & Datenaustausch', text: 'Strukturierte Klientenkommunikation, relevante Informationen teilen und Fortschritte begleiten – in einem professionellen digitalen Rahmen.', icon: MessageCircle, color: 'peach' },
+  { title: 'Health Coach Community', text: 'Von anderen Coaches lernen, Erfahrungen austauschen und gemeinsam bessere Wege für gesunde, informierte Klienten entwickeln.', icon: Users, color: 'sage' },
 ]
 
 export default function Features() {
   return (
-    <section id="features" className="py-16">
+    <section id="features" className="py-24 bg-cream-dark">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-2xl font-bold">Features</h2>
-        <p className="mt-3 text-slate-700 max-w-3xl">Die wichtigsten Funktionen und Vorteile auf einen Blick.</p>
+        <p className="text-xs uppercase tracking-widest text-peach font-semibold mb-3">Was dich erwartet</p>
+        <h2 className="font-playfair text-3xl sm:text-4xl font-bold text-slate-900">Features auf einen Blick</h2>
+        <p className="mt-4 text-slate-600 max-w-2xl">Die wichtigsten Funktionen und Vorteile der Plattform.</p>
 
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f) => (
-            <div key={f.title} className="rounded-xl p-6 bg-white border border-slate-100 shadow-sm">
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-lg bg-emerald-50 text-emerald-600">{f.icon}</div>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((f) => {
+            const Icon = f.icon
+            const isPeach = f.color === 'peach'
+            return (
+              <div key={f.title} className="rounded-2xl p-7 bg-white shadow-sm border border-cream-dark flex flex-col gap-5">
+                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${isPeach ? 'bg-peach-light text-peach-dark' : 'bg-sage-light text-sage-dark'}`}>
+                  <Icon size={32} />
+                </div>
                 <div>
-                  <h3 className="font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-slate-600 text-sm">{f.text}</p>
+                  <h3 className="font-semibold text-slate-900 text-base">{f.title}</h3>
+                  <p className="mt-2 text-slate-600 text-sm leading-relaxed">{f.text}</p>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

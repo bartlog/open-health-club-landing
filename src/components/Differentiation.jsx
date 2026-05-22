@@ -1,36 +1,45 @@
 import React from 'react'
+import { X, Check } from 'lucide-react'
+
+const versus = [
+  { label: 'Profil erstellen', theirs: 'Du erstellst ein Profil', ours: 'Plattformseitige Sichtbarkeit' },
+  { label: 'Klienten', theirs: 'Du hoffst auf Anfragen', ours: 'Content- und Kampagnenlogik' },
+  { label: 'Marketing', theirs: 'Du kümmerst dich allein', ours: 'Partnerkonditionen & Test-Ökosystem' },
+  { label: 'Tools', theirs: 'Viele einzelne Tools', ours: 'Administrative Infrastruktur' },
+  { label: 'Netzwerk', theirs: 'Oft isoliert', ours: 'Kuratierte Community & AI' },
+]
 
 export default function Differentiation() {
   return (
-    <section className="py-16 bg-slate-50">
-      <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8 items-start">
-        <div>
-          <h2 className="text-2xl font-bold">Kein weiteres anonymes Coach-Verzeichnis</h2>
-          <p className="mt-3 text-slate-700">Open Health Club soll mehr sein als ein Profil mit Kontaktformular. Die Plattform verbindet Nachfrageaufbau, professionelle Infrastruktur, Partnerangebote, Wissen und Community.</p>
-        </div>
+    <section className="py-24 bg-cream">
+      <div className="max-w-5xl mx-auto px-6">
+        <p className="text-xs uppercase tracking-widest text-peach font-semibold mb-3">Der Unterschied</p>
+        <h2 className="font-playfair text-3xl sm:text-4xl font-bold text-slate-900 max-w-xl">
+          Kein weiteres anonymes Coach-Verzeichnis
+        </h2>
+        <p className="mt-4 text-slate-600 max-w-2xl">
+          Open Health Club verbindet Nachfrageaufbau, professionelle Infrastruktur, Partnerangebote, Wissen und Community.
+        </p>
 
-        <div className="grid grid-cols-2 gap-6">
-          <div className="bg-white p-4 rounded-xl border">
-            <h3 className="font-semibold">Klassisches Coach-Verzeichnis</h3>
-            <ul className="mt-2 text-sm text-slate-600">
-              <li>Du erstellst ein Profil</li>
-              <li>Du hoffst auf Anfragen</li>
-              <li>Du kümmerst dich allein um Marketing</li>
-              <li>Du nutzt viele einzelne Tools</li>
-              <li>Du arbeitest oft isoliert</li>
-            </ul>
+        <div className="mt-12 rounded-2xl overflow-hidden border border-cream-dark shadow-sm">
+          <div className="grid grid-cols-3 bg-cream-dark text-xs uppercase tracking-widest font-semibold text-slate-500 px-6 py-3">
+            <span></span>
+            <span className="text-center">Klassisches Verzeichnis</span>
+            <span className="text-center text-sage-dark">Open Health Club</span>
           </div>
-
-          <div className="bg-white p-4 rounded-xl border">
-            <h3 className="font-semibold">Open Health Club</h3>
-            <ul className="mt-2 text-sm text-slate-600">
-              <li>Plattformseitige Sichtbarkeit</li>
-              <li>Content- und Kampagnenlogik</li>
-              <li>Partnerkonditionen und Test-Ökosystem</li>
-              <li>Administrative und digitale Infrastruktur</li>
-              <li>Kuratierte Community und AI-Unterstützung</li>
-            </ul>
-          </div>
+          {versus.map((row, i) => (
+            <div key={row.label} className={`grid grid-cols-3 px-6 py-4 items-center gap-4 ${i % 2 === 0 ? 'bg-white' : 'bg-cream'}`}>
+              <span className="text-sm font-medium text-slate-700">{row.label}</span>
+              <div className="flex items-center gap-2 justify-center">
+                <X size={16} className="text-slate-400 shrink-0" />
+                <span className="text-sm text-slate-500 text-center">{row.theirs}</span>
+              </div>
+              <div className="flex items-center gap-2 justify-center">
+                <Check size={16} className="text-sage-dark shrink-0" />
+                <span className="text-sm text-slate-700 font-medium text-center">{row.ours}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
