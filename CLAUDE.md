@@ -10,9 +10,9 @@ Landing Page für **Open Health Club** — Early-Access-Sammlung für eine Healt
 
 ## Befehle
 ```
-npm run dev      # Dev-Server auf Port 5173
-npm run build    # Build nach dist/
-vercel --prod    # Deploy zu Vercel
+npm run dev        # Dev-Server auf Port 5173
+npm run build      # Build nach dist/
+npx vercel --prod  # Deploy zu Vercel (vercel ist nicht im PATH → immer npx nutzen)
 ```
 
 ## Seitenstruktur (App.jsx)
@@ -78,9 +78,11 @@ Dieses Projekt läuft auf Windows, Claude Code nutzt PowerShell. Unix-Syntax sch
 - Pfade mit `\` oder in Anführungszeichen
 
 ### 3. Vercel CLI auf Windows
-- `vercel` CLI muss global installiert sein: `npm i -g vercel`
-- Einmalig einloggen: `vercel login`
+- `vercel` ist global installiert, aber **nicht im PowerShell-PATH** — direkter Aufruf schlägt fehl mit "nicht erkannt"
+- Immer via `npx vercel --prod` deployen — das findet die CLI zuverlässig
+- Einmalig einloggen: `npx vercel login`
 - `.vercel/project.json` ist im Repo und muss es bleiben — enthält `projectId` und `orgId` für das richtige Vercel-Projekt (`ohc-landingpage`). Bei Vercel-Problemen zuerst prüfen: Datei vorhanden? `orgId` korrekt?
+- Custom Domain `openhealthclub.com` ist bereits in Vercel verknüpft — jedes `npx vercel --prod` deployt dorthin
 
 ### 4. Vite Build-Output und Vercel Framework-Detection
 Vercel erkennt Vite automatisch und erwartet Build-Output in `dist/`. Den `outDir` in `vite.config.js` nicht ändern — Standard `dist/` beibehalten, sonst schlägt das Deployment fehl.

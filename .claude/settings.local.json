@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:anivahealth.com)",
+      "Bash(New-Item -ItemType Directory -Force \"c:\\\\vibecoding\\\\ohc-landingpage\\\\public\")",
+      "Bash(Out-Null)",
+      "Bash(Copy-Item \"c:\\\\vibecoding\\\\ohc-landingpage\\\\OHC Logo.png\" \"c:\\\\vibecoding\\\\ohc-landingpage\\\\public\\\\OHC Logo.png\" -Force)",
+      "Bash(Write-Host \"Done\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\vibecoding\\\\ohc-landingpage\\\\public\")",
+      "PowerShell(Copy-Item \"c:\\\\vibecoding\\\\ohc-landingpage\\\\OHC Logo.png\" \"c:\\\\vibecoding\\\\ohc-landingpage\\\\public\\\\OHC Logo.png\" -Force)",
+      "Bash(Get-ChildItem -Path \"c:\\\\vibecoding\\\\ohc-landingpage\\\\src\" -Recurse)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Format-Table -AutoSize)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}
