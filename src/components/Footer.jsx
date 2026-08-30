@@ -1,39 +1,45 @@
 import React from 'react'
-import LegalModal, { useLegalModal } from './LegalModal'
 import { useLanguage } from '../context/LanguageContext'
 
-export default function Footer() {
+export default function Footer({ onOpenLegal }) {
   const { tr } = useLanguage()
-  const f = tr.footer
-  const { open, activeTab, openTab, close } = useLegalModal()
+  const { tagline, impressum, datenschutz, kontakt, partnerLink, disclaimer } = tr.footer
 
   return (
-    <>
-      <footer className="border-t border-cream-dark bg-cream">
-        <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row justify-between items-start gap-6">
-          <div>
-            <img src="/tec-logo.svg" alt="The Ever Club" className="h-8 w-auto mb-3" />
-            <p className="text-sm text-slate-500 max-w-xs">{f.tagline}</p>
-          </div>
-
-          <div className="text-sm text-slate-500">
-            <ul className="space-y-2">
-              <li><button onClick={() => openTab('impressum')} className="hover:text-peach transition-colors text-left">{f.impressum}</button></li>
-              <li><button onClick={() => openTab('datenschutz')} className="hover:text-peach transition-colors text-left">{f.datenschutz}</button></li>
-              <li><button onClick={() => openTab('kontakt')} className="hover:text-peach transition-colors text-left">{f.kontakt}</button></li>
-            </ul>
-          </div>
-
-          <p className="text-xs text-slate-400 max-w-xs">{f.disclaimer}</p>
+    <footer className="border-t border-border bg-paper">
+      <div className="mx-auto flex max-w-content flex-col items-start justify-between gap-8 px-6 py-10 sm:flex-row">
+        <div>
+          <img src="/brand/ono-logo-full.png" alt="ono health" className="mb-3 h-7 w-auto" />
+          <p className="max-w-xs font-body text-sm text-mutedInk">{tagline}</p>
         </div>
-      </footer>
 
-      <LegalModal
-        open={open}
-        activeTab={activeTab}
-        onTabChange={(tab) => openTab(tab)}
-        onClose={close}
-      />
-    </>
+        <div className="font-body text-sm text-mutedInk">
+          <ul className="space-y-2">
+            <li>
+              <a href="#fuer-partner" className="font-medium text-ink transition-colors hover:text-mutedInk">
+                {partnerLink}
+              </a>
+            </li>
+            <li>
+              <button onClick={() => onOpenLegal('impressum')} className="transition-colors hover:text-ink">
+                {impressum}
+              </button>
+            </li>
+            <li>
+              <button onClick={() => onOpenLegal('datenschutz')} className="transition-colors hover:text-ink">
+                {datenschutz}
+              </button>
+            </li>
+            <li>
+              <button onClick={() => onOpenLegal('kontakt')} className="transition-colors hover:text-ink">
+                {kontakt}
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <p className="max-w-xs font-body text-sm text-mutedInk">{disclaimer}</p>
+      </div>
+    </footer>
   )
 }

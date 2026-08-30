@@ -11,7 +11,8 @@
       "Bash(Get-ChildItem -Path \"c:\\\\vibecoding\\\\ohc-landingpage\\\\src\" -Recurse)",
       "Bash(Select-Object FullName, PSIsContainer)",
       "Bash(Format-Table -AutoSize)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Read(//c/vibecoding/**)"
     ]
   }
 }

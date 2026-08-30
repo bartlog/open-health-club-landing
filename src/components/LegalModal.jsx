@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -14,6 +14,18 @@ export default function LegalModal({ open, activeTab, onTabChange, onClose }) {
   const { tr } = useLanguage()
   const legal = tr.legal
   const footer = tr.footer
+  const closeButtonRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    closeButtonRef.current?.focus()
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open, onClose])
 
   if (!open) return null
 
@@ -28,31 +40,36 @@ export default function LegalModal({ open, activeTab, onTabChange, onClose }) {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
       <div
-        className="relative bg-white rounded-t-2xl sm:rounded-2xl w-full sm:max-w-2xl max-h-[90vh] flex flex-col shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legal-modal-title"
+        className="relative flex max-h-[90vh] w-full flex-col rounded-t-card bg-paper shadow-2xl sm:max-w-2xl sm:rounded-card"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-cream-dark">
+        <div className="flex items-center justify-between border-b border-border px-6 pb-4 pt-6">
           <div className="flex gap-1">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => onTabChange(tab.key)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === tab.key ? 'bg-peach text-white' : 'text-slate-500 hover:text-peach'}`}
+                className={`rounded-btn px-4 py-2 font-body text-sm font-medium transition-colors ${activeTab === tab.key ? 'bg-ink text-paper' : 'text-mutedInk hover:text-ink'}`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-cream transition-colors">
-            <X size={18} className="text-slate-500" />
+          <button ref={closeButtonRef} onClick={onClose} className="rounded-full p-2 transition-colors hover:bg-bone">
+            <X size={18} className="text-mutedInk" />
           </button>
         </div>
 
         {/* Content */}
         <div className="overflow-y-auto px-6 py-6">
-          <h2 className="font-playfair text-2xl font-bold text-slate-900 mb-4">{active.title}</h2>
-          <div className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">{active.content}</div>
+          <h2 id="legal-modal-title" className="mb-4 font-display text-2xl text-ink">
+            {active.title}
+          </h2>
+          <div className="whitespace-pre-wrap font-body text-sm leading-relaxed text-mutedInk">{active.content}</div>
         </div>
       </div>
     </div>

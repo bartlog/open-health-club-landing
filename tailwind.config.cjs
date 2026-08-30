@@ -6,24 +6,39 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: {
-          DEFAULT: '#f8f4f0',
-          dark: '#f0ebe4',
-        },
-        peach: {
-          light: '#fde8d8',
-          DEFAULT: '#f4956a',
-          dark: '#e07a4f',
-        },
-        sage: {
-          light: '#d6ede6',
-          DEFAULT: '#7bc4a8',
-          dark: '#5aaa8c',
-        },
+        ink: '#18221E',
+        bone: '#F3EFE6',
+        paper: '#FCFAF5',
+        mutedInk: '#5E6661',
+        border: '#DAD8D0',
+        signalClay: '#C66F4E',
+        researchBlue: '#91AEB7',
       },
       fontFamily: {
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-        dm: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Instrument Serif (Display) + Geist (Body/UI) laut SSOT, self-hosted.
+        // @font-face-Deklarationen: src/styles/index.css, Dateien: public/fonts/.
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        body: ['"Geist"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        content: '80rem',   // 1280px
+        reading: '42.5rem', // 680px
+      },
+      spacing: {
+        // Section-Abstände, dreistufig (konsolidierte Tokens statt Einzelwerte):
+        // -tight für kompakte Info-Sections, Standard für die meisten Sections,
+        // -loose für Hero/zentrale Conversion-Bereiche, die mehr Raum verdienen.
+        'section-tight': '3.5rem',      // 56px mobile
+        'section-tight-lg': '5.5rem',   // 88px desktop
+        section: '4rem',                // 64px mobile
+        'section-lg': '6.5rem',         // 104px desktop
+        'section-loose': '4.5rem',      // 72px mobile
+        'section-loose-lg': '7.5rem',   // 120px desktop
+      },
+      borderRadius: {
+        btn: '0.5rem',    // 8px
+        card: '0.875rem', // 14px
+        media: '1.125rem', // 18px
       },
     }
   },

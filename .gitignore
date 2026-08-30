@@ -8,3 +8,5 @@ npm-debug.log*
 coverage/
 *.log
 .vercel
+_archive/
+.playwright-mcp/

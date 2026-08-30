@@ -2,8 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted, OFL-lizenziert. Lizenztexte: public/fonts/OFL-*.txt */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-italic-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 body {
-  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  background-color: #f8f4f0;
-  color: #1a1a1a;
+  font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  background-color: #F3EFE6;
+  color: #18221E;
+  line-height: 1.6;
 }

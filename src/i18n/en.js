@@ -1,203 +1,214 @@
 export const en = {
   nav: {
-    features: 'Features',
-    earlyAccess: 'Early Access',
-    faq: 'FAQ',
-    cta: 'Join waitlist',
+    skipLink: 'Skip to content',
+    warumOno: 'Why ono',
+    fuerCoaches: 'For Coaches',
+    ausblick: 'Outlook',
+    fuerPartner: 'For Partners',
+    ueberUns: 'About',
+    cta: 'Join the ono network',
   },
   hero: {
-    eyebrow: 'Early Access for Health Coaches',
-    h1: 'Build your data-driven health coaching practice. All-In-One.',
-    p: 'The Ever Club will bundle automated client acquisition, professional diagnostics and AI assistance in one ecosystem. Offer your clients blood, DNA, epigenetics and microbiome tests directly through your own dashboard – without administrative overhead.',
-    cta: 'Secure exclusive early access & diagnostics advantage',
-    learnMore: 'Learn more',
-    tile1: 'Visibility & Clients',
-    tile2: 'Partners & Tools',
-    tile3: 'Knowledge & Community',
+    eyebrow: 'The professional network for health coaches',
+    h1: 'Move forward as a health coach. Together.',
+    subline: 'ono connects you with relevant peers, sound knowledge and professional access — for your professional and business development.',
+    primaryCta: 'Join the ono network',
+    secondaryCta: 'What to expect at ono',
+    supportingLine: "We're deliberately starting with a small, curated group of Founding Members.",
   },
-  problem: {
-    eyebrow: 'The Challenge',
-    h2: 'Health coaching takes more than expertise',
-    p: 'The Ever Club will support health coaches as guides in building a stable, professional offering from solid knowledge and genuine motivation.',
+  reality: {
+    eyebrow: 'The reality',
+    h2: "Health coaching doesn't end with coaching.",
+    intro: 'As a health coach, you have to find and solve too many things on your own. It costs time, creates uncertainty and isolation — and slows down progress more than it should.',
     items: [
-      { num: '01', bold: 'Building visibility', rest: ' will cost time and money without the right infrastructure.' },
-      { num: '02', bold: 'Winning clients', rest: ' will remain unpredictable without systematic processes.' },
-      { num: '03', bold: 'Booking, invoicing and communication', rest: ' will drain energy without integrated tools.' },
-      { num: '04', bold: 'Blood tests, DNA tests or microbiome tests', rest: ' will be hard to integrate meaningfully without the right partners.' },
-      { num: '05', bold: 'Knowledge stays fragmented', rest: ' and hard to keep current – without curated sources and community.' },
-      { num: '06', bold: 'Working in isolation', rest: ' will cost coaches the valuable synergies a strong network could provide.' },
+      'Positioning',
+      'Client acquisition',
+      'Pricing',
+      'Making sense of studies',
+      'AI',
+      'Tools',
+      'Collaborations',
+      'staying current',
     ],
   },
-  solution: {
-    eyebrow: 'The Answer',
-    h2: 'A platform that will truly empower health coaches',
-    p: 'The Ever Club will bundle visibility, infrastructure, knowledge, test partners, AI solutions and community in one ecosystem for modern health coaches.',
-    quote: 'You coach. The platform will help you work more visibly, professionally and effectively.',
+  valueArchitecture: {
+    eyebrow: 'Why ono',
+    statement: 'ono connects health coaches with relevant people, knowledge and professional access — for their professional and business development.',
+    pillars: [
+      { key: 'CONNECT', text: 'The right people.' },
+      { key: 'GROW', text: 'Advance professionally and as a business.' },
+      { key: 'KNOW', text: 'Make better sense of relevant knowledge.' },
+      { key: 'ACCESS', text: 'Access to relevant experts, opportunities and partners.' },
+    ],
   },
-  features: {
-    eyebrow: 'What to expect',
-    h2: 'Features at a glance',
-    p: 'The most important functions and benefits of the platform.',
+  dayOne: {
+    eyebrow: 'From day one',
+    h2: 'What you experience with ono.',
+    intro: 'From day one, ono offers you three concrete levels — the ono network, ono Peer Circles and ono Sessions.',
+    netzwerk: {
+      title: 'ono Network',
+      description: 'Open exchange at eye level — with ASK, GIVE and CONNECT, active moderation and occasional curated introductions. The technical channel is initially WhatsApp — the product is the exchange itself.',
+    },
+    peerCircles: {
+      title: 'ono Peer Circles',
+      description: 'The central, recurring format: small curated groups of about 6–8 coaches, moderated, with real professional and business challenges, peer feedback and firm commitments.',
+      attributes: ['6–8 coaches', 'Moderated', 'Recurring rhythm', 'Peer feedback'],
+    },
+    sessions: {
+      title: 'ono Sessions',
+      description: 'One high-quality shared format per month — alternating between an ono Health Session (scientific or methodological topics) and an ono Practice Session (business, positioning, pricing, marketing, sales, AI and professional practice development).',
+      formatPrinciple: 'Short input. Lots of exchange. Concrete transfer.',
+    },
+  },
+  principles: {
+    eyebrow: 'Quality',
+    h2: 'Quality principles',
+    intro: "This is what sets ono apart from any other community — without promising more today than we can deliver.",
     items: [
-      { title: 'Visibility & Inquiries', text: 'Social media campaigns, content marketing and platform visibility will help you be found by the right clients – without having to build everything alone.', ai: false },
-      { title: 'Blood, DNA & Microbiome Tests', text: 'Favorable partner conditions and special features around lab tests, genetic analyses and microbiome tests will allow you to work in a more data-informed way.', ai: false },
-      { title: 'Curated Knowledge & AI Assistance', text: 'Access to curated resources and AI-powered solutions for research, preparation, client communication and offer development.', ai: true },
-      { title: 'Administrative Solutions', text: 'Booking, invoicing and offer management will become easier – so more time flows into effective coaching.', ai: false },
-      { title: 'Communication & Data Exchange', text: 'Structured client communication and professional data exchange will be possible in a digital framework.', ai: false },
-      { title: 'Health Coach Community', text: 'Learn from other coaches, share experiences and jointly develop better ways for healthy, informed clients.', ai: false },
+      { key: 'Evidence', text: 'We distinguish between information, hypotheses and evidence.' },
+      { key: 'Curation', text: 'We curate, instead of simply offering more.' },
+      { key: 'Progress', text: 'Knowledge and relationships should lead to better professional action.' },
+      { key: 'Generosity', text: 'A strong network is built through giving and taking.' },
+      { key: 'Integrity', text: 'Trust matters more than short-term commercial benefit.' },
     ],
-    aiLabel: 'AI-powered · EU AI Act',
-    aiTooltip: 'Transparency notice (EU AI Act): Data pre-processing is AI-assisted for efficiency. Full professional responsibility remains with the coach.',
   },
-  diagnostic: {
-    eyebrow: 'Diagnostics Ecosystem',
-    h2: 'Next-generation data-driven coaching',
-    p: 'The Ever Club will build partnerships with leading diagnostics providers – for measurable results and evidence-based coaching decisions.',
+  future: {
+    eyebrow: 'Outlook',
+    h2: 'Where we want to go.',
+    next: {
+      label: 'Next up',
+      intro: "We want to add this as soon as real demand becomes visible:",
+      items: [
+        'Evidence/practice formats',
+        'Knowledge Spaces',
+        'Expert access',
+        'Partner access',
+        'Directory / profiles',
+        'More structured referrals',
+      ],
+    },
+    later: {
+      label: 'Long-term',
+      intro: 'With a growing network, this could develop over time:',
+      items: ['Visibility', 'Consumer discovery', 'Matching', 'Marketplace', 'Further infrastructure'],
+    },
+  },
+  founding: {
+    eyebrow: 'Founding Members',
+    h2: 'Who ono is for.',
+    intro: 'ono is aimed at already active health coaches with real client experience, professional ambition and the wish to advance both professionally and as a business.',
     items: [
-      { title: 'Blood & Microbiome Tests', benefit: 'Solid data instead of guesswork for nutrition & performance.', audience: 'Nutrition coaches & fitness trainers', iconType: 'tube', color: 'peach' },
-      { title: 'DNA & Epigenetics Tests', benefit: 'Personalized longevity and lifestyle protocols.', audience: 'Longevity & biohacking experts', iconType: 'microscope', color: 'sage' },
-      { title: 'Mental & Breathwork Metrics', benefit: 'Measurable stress reduction and data-driven resilience tracking.', audience: 'Mental & mindfulness coaches', iconType: 'wind', color: 'peach' },
+      'First or recurring paying clients',
+      'Real coaching experience',
+      'Clear professional commitment',
+      'Willingness to invest time and money in professional development',
+      'Interest in strong peers',
+      'Willingness to contribute',
+      'An evidence-informed mindset',
+      'Interest in professional and business development',
     ],
-    quote: 'We believe the future of health coaching lies in combining human empathy with data-driven science. That\'s why we\'re building The Ever Club as tomorrow\'s ecosystem.',
-    quoteLabel: 'The Ever Club founding team',
+    note: 'Newly certified coaches can be a fit, but are not the core of the first group.',
   },
-  differentiation: {
-    eyebrow: 'The Difference',
-    h2: 'Not another anonymous coach directory',
-    p: 'The Ever Club will combine demand generation, professional infrastructure, partner offers, knowledge and community.',
-    colOther: 'Classic Directory',
-    colOhc: 'The Ever Club',
-    items: [
-      { label: 'Clients', theirs: 'You hope for inquiries', ours: 'Platform-driven visibility' },
-      { label: 'Marketing', theirs: 'You handle it alone', ours: 'Content & campaign logic' },
-      { label: 'Tools', theirs: 'Many separate tools', ours: 'Integrated infrastructure' },
-      { label: 'Diagnostics', theirs: 'Not available', ours: 'Partner conditions & test ecosystem' },
-      { label: 'Network', theirs: 'Often isolated', ours: 'Curated community & AI' },
+  coachForm: {
+    h3: 'Apply as a Founding Member',
+    name: 'Name',
+    email: 'Email address',
+    website: 'Website or LinkedIn profile',
+    focus: 'Coaching focus',
+    workingWithClients: 'Are you already working with clients?',
+    workingWithClientsOptions: ['Yes', 'No'],
+    challenge: "What's currently your biggest professional challenge?",
+    lookingFor: 'What are you looking for in ono?',
+    consent: 'I would like to be contacted by email during the application process.',
+    submit: 'Send application',
+    submitting: 'Sending …',
+    successTitle: 'Thank you — we have received your application.',
+    successText: "We'll be in touch personally once we curate the first group.",
+  },
+  partner: {
+    eyebrow: 'For Partners',
+    h2: 'Relevance and proximity, not reach.',
+    intro: "ono doesn't sell partners reach in the beginning. The value in the early phase is concrete and personal:",
+    pillars: [
+      { key: 'Relevant Access', text: 'Access to a small, well-fitting group of professional health coaches.' },
+      { key: 'Learn', text: 'Qualitative product and market feedback.' },
+      { key: 'Educate', text: 'Relevant expert sessions, as long as member value stays the priority.' },
+      { key: 'Pilot', text: 'Small tests or pilot programs with professional users.' },
     ],
+    cta: 'Discuss a partnership',
   },
-  forWho: {
-    eyebrow: 'For Whom',
-    h2: 'For coaches who want to professionalize health coaching',
-    suitable: [
-      'Health Coaches', 'Longevity Coaches', 'Nutrition Coaches',
-      'Micronutrient-focused Coaches', 'Biohacking Coaches', 'Prevention Coaches',
-      'Fitness & Performance Coaches with health focus', 'Mental & Resilience Coaches',
-      'Breathwork & Mindfulness Coaches', 'Coaches in training looking to start professionally',
+  partnerForm: {
+    h3: 'Discuss a partnership',
+    name: 'Name',
+    company: 'Company',
+    role: 'Role',
+    email: 'Email address',
+    website: 'Website',
+    collaborationType: 'Type of potential collaboration',
+    collaborationOptions: [
+      'Health Tech',
+      'Labs',
+      'Diagnostics',
+      'Wearables',
+      'Conferences',
+      'Education',
+      'Software',
+      'Platforms',
+      'Professional Services',
+      'Other',
     ],
-    notFor: [
-      'Providers making health claims without clear boundaries',
-      'Aggressive supplement sellers',
-      'Purely esoteric offers without quality standards',
-      'Coaches not aiming to build professional client relationships',
-    ],
-    suitableLabel: 'Suitable for',
-    notForLabel: 'Not suitable for',
+    message: 'Short message',
+    submit: 'Send inquiry',
+    submitting: 'Sending …',
+    successTitle: 'Thank you — we have received your inquiry.',
+    successText: "We'll be in touch to arrange an initial conversation.",
   },
-  earlyAccess: {
-    eyebrow: 'Early Access',
-    h2: 'Join the first coach group',
-    p: 'The Ever Club is being built. We\'re looking for coaches who want to be part of it early, give feedback and help shape the platform.',
-    cta: 'Start readiness check now',
-  },
-  form: {
-    eyebrow: 'Join Us',
-    h2: 'Check if your coaching practice is ready',
-    subtitle: 'Answer 3 quick questions – we\'ll then reach out with your personal early access offer.',
-    step1: {
-      question: 'What is your primary coaching focus?',
-      hint: 'Multiple selection possible',
-      options: ['Nutrition', 'Longevity', 'Fitness & Performance', 'Mental & Resilience', 'Breathwork & Mindfulness', 'Biohacking'],
-    },
-    step2: {
-      question: 'Do you already use lab or epigenetic diagnostics?',
-      options: ['Yes, regularly', 'No, not yet', 'Planning to'],
-    },
-    step3: {
-      question: 'What is your biggest administrative hurdle?',
-      options: ['Client acquisition & visibility', 'Tool overload & admin', 'Legal & compliance'],
-    },
-    step4: {
-      question: 'Contact details',
-      firstName: 'First name',
-      lastName: 'Last name',
-      email: 'Email address',
-      website: 'Website or social media profile (optional)',
-      consent: 'I would like to receive information about The Ever Club early access.',
-      privacy: 'By submitting, I agree to be contacted by email. No spam. Unsubscribe anytime.',
-    },
-    back: 'Back',
-    next: 'Next',
-    submit: 'Complete assessment & request early access',
-    submitting: 'Sending…',
-    successTitle: 'Thank you – we\'ve received your request.',
-    successText: 'We\'ll be in touch shortly with your personal early access offer.',
-    stepOf: (s, t) => `Step ${s} of ${t}`,
-    progress: ['Focus', 'Diagnostics', 'Hurdle', 'Contact'],
+  mission: {
+    eyebrow: 'Why we are building ono',
+    h2: "Health coaches shouldn't have to build professional excellence alone.",
+    intro: 'ono brings health coaches together with the right people, relevant knowledge and professional access, so they can continuously develop their work and their business.',
+    finalCta: 'Join the ono network',
   },
   faq: {
     eyebrow: 'FAQ',
     h2: 'Frequently Asked Questions',
     items: [
-      { q: 'Is The Ever Club live yet?', a: 'The platform is being built. Use the readiness check to register for early access.' },
-      { q: 'Does registration cost anything?', a: 'Registration is non-binding and free. Specific terms will be communicated transparently before launch.' },
-      { q: 'Do I need to be a certified health coach?', a: 'Not necessarily. What matters is professionalism, willingness to learn, clear boundaries and responsible handling of health topics.' },
-      { q: 'Will I be guaranteed clients?', a: 'No. The platform will support visibility, campaigns and inquiries, but will not promise guaranteed revenue.' },
-      { q: 'Is this about medical advice?', a: 'No. The Ever Club is aimed at coaches and will not replace medical diagnostics or therapy. Medical boundaries must be clearly respected.' },
-      { q: 'What role will AI play?', a: 'AI will support coaches with research, structuring, preparation, communication and knowledge management. Full professional responsibility remains with the coach.' },
-      { q: 'What tests are planned?', a: 'Blood tests, DNA tests, epigenetics and microbiome tests will be offered through partners – focused on coaching context and evidence-based decision support.' },
+      {
+        q: 'Is ono already active?',
+        a: 'ono starts with a small, curated group of Founding Members. From day one, ono offers the ono network, ono Peer Circles and ono Sessions.',
+      },
+      {
+        q: 'Do I need to already be a certified health coach?',
+        a: 'Not necessarily. The focus is on already active health coaches with real client experience. Newly certified coaches can be a fit, but are not the core of the first group.',
+      },
+      {
+        q: 'Am I guaranteed new clients?',
+        a: "No. ono doesn't promise blanket leads or revenue guarantees. The focus is on relevant connections, better knowledge and better professional decisions.",
+      },
+      {
+        q: 'What role does evidence play at ono?',
+        a: 'Evidence is a core brand value and quality standard — for content, sessions and source selection. A regular Evidence Brief is not currently committed to as a fixed day-one offering.',
+      },
+      {
+        q: 'How do I become a partner?',
+        a: "Via the 'For Partners' section on this page — there you can discuss a partnership without any obligation.",
+      },
     ],
   },
   footer: {
-    tagline: 'Curated Health Coaches — visibility, tools and community.',
+    tagline: 'The professional network for health coaches.',
     impressum: 'Imprint',
     datenschutz: 'Privacy Policy',
     kontakt: 'Contact',
-    disclaimer: 'The Ever Club does not replace medical advice, diagnostics or therapy.',
+    partnerLink: 'For Partners',
+    disclaimer: '[TODO: legal disclaimer text, if required — align with Sol/Legal.]',
   },
   legal: {
     impressumTitle: 'Imprint',
     datenschutzTitle: 'Privacy Policy',
     kontaktTitle: 'Contact',
-    impressumContent: `Legal Notice (Impressum)
-
-The Ever Club
-[PLEASE ENTER ADDRESS]
-[ZIP CITY]
-
-Represented by: [PLEASE ENTER NAME]
-
-Contact
-Email: info@theeverclub.com
-
-Responsible for content: [PLEASE ENTER NAME]`,
-    datenschutzContent: `Privacy Policy
-
-1. Controller
-The Ever Club, [ADDRESS] — info@theeverclub.com
-
-2. Data collection
-We collect personal data (name, email, coaching profile) exclusively through the contact form on this website. Legal basis: Art. 6(1)(a) GDPR (consent).
-
-3. Purpose
-Collected data is used exclusively to contact you regarding the early access program.
-
-4. Formspree (third-party service)
-Our contact form uses Formspree (Formspree Inc., USA). Transfer is based on EU Standard Contractual Clauses. More info: https://formspree.io/legal/privacy-policy
-
-5. Retention
-Data is deleted when no longer needed for the purpose of collection, at the latest after 24 months or upon request.
-
-6. Your rights
-You have the right to access, rectify, erase, restrict processing and data portability. Contact: info@theeverclub.com
-
-7. No cookies / no tracking
-This website does not use tracking cookies or analytics tools.`,
-    kontaktContent: `Contact
-
-Email: info@theeverclub.com
-
-For early access inquiries, please use the form on this page.
-
-We typically respond within 2 business days.`,
+    impressumContent: '[TODO: add legal notice — provider, address, authorized representative, contact.]',
+    datenschutzContent: '[TODO: add privacy policy — what data is collected, purpose, legal basis, retention period, user rights.]',
+    kontaktContent: '[TODO: add contact details.]',
   },
 }

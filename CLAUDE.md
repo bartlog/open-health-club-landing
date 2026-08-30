@@ -1,12 +1,14 @@
-# OHC Landing Page — Claude Instructions
+# ono health Landing Page — Claude Instructions
 
 ## Projekt
-Landing Page für **Open Health Club** — Early-Access-Sammlung für eine Health-Coaching-Plattform.
+Landing Page für **ono health** (Kurzform `ono`) — das professionelle Netzwerk für Health Coaches, sekundäre Zielgruppe Partner. Verbindliche fachliche Grundlage: `ono_health_single_source_of_truth.md` (Projekt-Root). Technischer Umsetzungsplan: `Plan.md` (Projekt-Root, Paket 6A). **Live auf `openhealthclub.com`** (Vercel-Deployment, Stand 2026-08-28; endgültige Domain-Entscheidung steht noch aus, siehe `Plan.md`/U).
+
+**Status: Phase A–H abgeschlossen, live deployed, launch-bereit (DE).** Vollständige Homepage von Header bis Footer gebaut, alle Nav-Anchors haben ein reales Ziel. **Beide Formulare (Coach-Bewerbung, Partner-Kontakt) sind an echte Formspree-Endpoints angebunden** (`mzebbkea` / `meaqqpar`). **Impressum + Datenschutzerklärung (DE) mit realen Angaben befüllt** (`legal.impressumContent`/`legal.datenschutzContent` in `src/i18n/de.js`) — Formspree und Vercel als Auftragsverarbeiter benannt, siehe `docs/datenschutz-relevante-tools.md`. Kein offener Pflichtpunkt mehr für den DE-Betrieb. **Echte Fotos für Hero, Peer Circles und Sessions seit 2026-08-30 eingebaut** (`public/photos/`, als JPEG komprimiert; Registry: `src/content/photoAssets.js`). Optional noch offen: Founders-Foto (weiterhin bewusst Platzhalter, siehe `docs/photo-assets.md`#4), EN-Übersetzung der Legal-Texte (nicht live), finale Domain-Bestätigung. Frühere Rebrand-Versuche (Open Health Club → "The Ever Club" → unfertiger "ono"-Pivot) sind Legacy; unfertige Vorarbeiten liegen (git-ignored) in `_archive/ono-pivot-2026-06/` und in `docs/archive/`.
 
 ## Stack
 - **Vite 5** + **React 18** + **Tailwind CSS 3** + **Lucide React**
 - Deployment: **Vercel** (`vercel --prod`)
-- Sprache: Deutsch (UI-Text auf Deutsch)
+- Sprache: Deutsch live (UI-Text auf Deutsch); EN-Struktur technisch vollständig mitgepflegt, aber nicht veröffentlicht (kein Sprachumschalter, siehe `Plan.md`/F)
 
 ## Befehle
 ```
@@ -16,49 +18,62 @@ npx vercel --prod  # Deploy zu Vercel (vercel ist nicht im PATH → immer npx nu
 ```
 
 ## Seitenstruktur (App.jsx)
-Hero → Problem → Solution → Features → Differentiation → ForWho → EarlyAccess → FormSection → FAQ → Footer
+Skip-Link → Header → Hero → RealitySection → ValueArchitecture → DayOneSection → PrinciplesSection → FutureSection → FoundingMembersSection (inkl. CoachApplicationForm) → PartnerSection (inkl. PartnerContactForm) → MissionFaqSection → Footer (inkl. LegalModal)
 
-Jede Sektion ist eine eigene Komponente in `src/components/`.
+Entspricht 1:1 der SSOT-Homepage-Struktur (§40) und `Plan.md`/H. Jede Section ist eine eigene Komponente in `src/components/`.
+
+## i18n
+`LanguageProvider` (`src/context/LanguageContext.jsx`) ist in `main.jsx` gemounted, fest auf `'de'`. Texte kommen aus `src/i18n/de.js` / `en.js` — vollständige Struktur: `nav`, `hero`, `reality`, `valueArchitecture`, `dayOne`, `principles`, `future`, `founding`, `coachForm`, `partner`, `partnerForm`, `mission`, `faq`, `footer`, `legal`. Neue Komponenten sollten `useLanguage()` nutzen statt hartkodierter Strings.
 
 ---
 
-## Design-System
+## Design-System (SSOT-basiert, seit Phase A / 2026-08-28)
 
-### Typografie
-- **Headlines (h1, h2):** `font-playfair` — Playfair Display (Google Fonts, geladen in `index.html`)
-- **Body / Labels / Buttons:** `font-dm` — DM Sans (Google Fonts)
-- **Eyebrow-Labels:** `text-xs uppercase tracking-widest text-peach font-semibold` — über jeder Section-Überschrift
+**Quelle:** `ono_health_single_source_of_truth.md` + `Plan.md` (Paket 6A). Die folgenden Tokens in `tailwind.config.cjs` ersetzen vollständig die alte Peach/Sage/Cream-Palette und die Playfair/DM-Sans-Fonttokens — bewusst kein Merge mit dem Altbestand.
 
-### Farben (in `tailwind.config.cjs`)
-| Token | Hex | Verwendung |
+### Farben (`theme.extend.colors`)
+| Token | Hex | Rolle |
 |---|---|---|
-| `cream` | `#f8f4f0` | Haupt-Hintergrund |
-| `cream-dark` | `#f0ebe4` | Abwechselnde Sections |
-| `peach` | `#f4956a` | Primärer Akzent, Buttons, Eyebrows |
-| `peach-light` | `#fde8d8` | Icon-Hintergründe, CTA-Section |
-| `peach-dark` | `#e07a4f` | Hover-Zustände |
-| `sage` | `#7bc4a8` | Sekundärer Akzent (Pastellgrün) |
-| `sage-light` | `#d6ede6` | Icon-Hintergründe, Solution-Section |
-| `sage-dark` | `#5aaa8c` | Text auf sage-light |
+| `ink` | `#18221E` | Primary Text, Headlines, Nav, Primary CTA, dunkle Flächen |
+| `bone` | `#F3EFE6` | Warmer Hauptbackground, Editorial Sections |
+| `paper` | `#FCFAF5` | Cards, Formulare, helle Content-Flächen |
+| `mutedInk` | `#5E6661` | Sekundärer Text, Metadaten (offiziell angepasst am 2026-08-28, ersetzt `#68716C` — siehe unten) |
+| `border` | `#DAD8D0` | Hairlines, Divider, Card-/Form-Borders |
+| `signalClay` | `#C66F4E` | Warmer Akzent — sparsam einsetzen |
+| `researchBlue` | `#91AEB7` | Evidence/Research-Akzent — **nicht** als Fließtextfarbe (AA-Kontrastrisiko) |
 
-### Icons
-- Lucide Icons, `size={28}` bis `size={32}` in 56–64px-Kreisen (`w-14 h-14` oder `w-16 h-16`)
-- Abwechselnd Peach und Sage als Hintergrundfarbe: `bg-peach-light text-peach-dark` / `bg-sage-light text-sage-dark`
-- Features-Kacheln: `rounded-2xl`, Icon oben, Titel + Text darunter (kein flex-row)
+**Kontrast-Fix offiziell übernommen (2026-08-28):** `mutedInk` wurde in der SSOT von `#68716C` auf `#5E6661` geändert (Sol-Entscheidung, „Option B"). Grund: der alte Wert erreichte auf `bone` nur 4,39:1 (AA-Grenzwert: 4,5:1), der neue Wert 5,16:1 auf `bone` / 5,67:1 auf `paper` — sicherer Abstand, gleicher Farbcharakter. **Verbindliche Regel:** `mutedInk` ist die Standardfarbe für sekundäre Texte/Metadaten auf `bone` UND `paper`. `text-ink` mit reduzierter Opacity (z. B. `text-ink/70`) ist **keine** reguläre Ersatzlösung für Textfarben mehr — alle Vorkommen wurden in Phase C/D auf `text-mutedInk` umgestellt. `signalClay` auf `bone`/`paper` liegt weiterhin bei 3,16–3,48:1 — reicht nur für großformatige/dekorative Nutzung, nicht für Fließtext oder kleine Labels.
+
+### Typografie (`theme.extend.fontFamily`)
+- `font-display` — Instrument Serif (Headlines), Fallback `Georgia, serif`
+- `font-body` — Geist (Body/UI/Buttons), Fallback `ui-sans-serif, system-ui, sans-serif`
+- **Self-hosted, seit 2026-08-28 eingebunden.** Dateien: `public/fonts/geist-variable.woff2` (+ `geist-italic-variable.woff2`, Variable Font, Gewicht 100–900) und `public/fonts/instrument-serif-regular.woff2` (+ `instrument-serif-italic.woff2`, nur Regular/400 — Instrument Serif hat keine weiteren Schnitte). `@font-face`-Deklarationen in `src/styles/index.css`. Lizenz: SIL Open Font License (OFL), Lizenztexte liegen als `public/fonts/OFL-*.txt` bei — bei Weitergabe/Redistribution der Fonts müssen diese Texte mitgeliefert werden.
+- Quelle der Font-Dateien: `Geist,Instrument_Serif.zip` im Projekt-Root (Original-Download, WOFF2-Dateien in `public/fonts/` daraus konvertiert). Die ZIP ist danach redundant und kann bei Bedarf gelöscht werden — wurde hier bewusst nicht automatisch entfernt.
+- Alte Klassen `font-playfair`/`font-dm` existieren nicht mehr und werden auch nirgends im Code mehr referenziert (per Suche verifiziert, Stand Phase H).
+
+### Spacing / Radius / Max-Width (`theme.extend`)
+- `py-section` (84px, mobile) / `py-section-lg` (140px, Desktop) — Section-Abstände
+- `rounded-btn` (8px) / `rounded-card` (14px) / `rounded-media` (18px)
+- `max-w-content` (1280px) / `max-w-reading` (680px)
 
 ### Buttons
-- Primär: `bg-peach text-white rounded-full px-7 py-3.5 hover:bg-peach-dark`
-- Sekundär: `border border-slate-300 rounded-full hover:border-peach hover:text-peach`
+- Primär: `bg-ink text-paper rounded-btn hover:bg-mutedInk` — SSOT: „hohe Klarheit", keine Pill-Buttons. Durchgängig in Header, Hero, Formularen, Mission-Final-CTA angewendet.
+- Sekundär: `border border-border text-ink hover:border-ink` (Hero Secondary CTA)
 
 ### Cards / Sections
-- Cards: `rounded-2xl bg-white shadow-sm border border-cream-dark`
-- Section-Hintergründe wechseln zwischen `bg-cream` und `bg-cream-dark`
-- Akzent-Sections: `bg-sage-light` (Solution), `bg-peach-light` (EarlyAccess)
+- Cards: `rounded-card bg-paper border border-border` (bzw. `bg-bone` auf der `PartnerSection`, deren Umgebung selbst `bg-paper` ist — Card immer im Kontrast zur Section-Fläche). Kaum Shadow (SSOT §49).
+- Section-Hintergründe: durchgängig `bg-bone`, mit Ausnahme von `PartnerSection` (`bg-paper` als bewusste "Kontrastzone", siehe `Plan.md`/K).
+
+### Fotos
+Seit 2026-08-28 echte Fotos für Hero, Peer Circles und Sessions in `public/photos/` (als JPEG komprimiert, ~140-165 KB/Bild), eingebunden über `src/components/PhotoPlaceholder.jsx` (fixer Aspect Ratio, `object-fit: cover`, kein Layout Shift) und die zentrale Registry `src/content/photoAssets.js` (`src`/`alt` je Position). Bild für Peer Circles weicht inhaltlich vom ursprünglichen Bildbrief ab (moderierter Video-Austausch statt In-Person-Runde) — bewusst akzeptiert, siehe `docs/photo-assets.md`#2. Founders-Platzhalter (optional) weiterhin bewusst nicht eingebaut — keine verifizierten Founder-Namen/Bios vorhanden (siehe `docs/photo-assets.md`#4).
+
+### Social-Preview-Bild
+`public/og-image.png` (1200×630) — automatisch aus dem `ink`-Logo + Brand-Motif-Ring generiert, kein finales Design-Asset. In `index.html` als `og:image` eingebunden. Bei Bedarf durch ein gestaltetes Pendant ersetzen.
 
 ### Logo
-- Datei: `public/OHC Logo.png` (muss in `public/` liegen, nicht im Root)
-- Einbindung: `<img src="/OHC Logo.png" alt="Open Health Club" className="h-10 w-auto" />`
-- Favicon: `<link rel="icon" href="/OHC Logo.png" />` in `index.html`
+- ono-Logo-v1-Assets unter `public/brand/`: `ono-logo-full.png` (Wortmark, im Header/Footer), `ono-symbol.png` (Symbol, Favicon). Beide nur als **dunkle Variante** (schwarz auf transparent) vorhanden — funktionieren auf hellen Flächen (Bone/Paper). Für einen zukünftigen Ink-Hintergrund fehlt weiterhin eine helle Variante (SSOT §6, offener Asset-Bedarf — aktuell nicht benötigt, da keine Section mit Ink-Hintergrund gebaut ist).
+- **Farbvarianten:** `public/brand/variants/` enthält beide Logos je einmal eingefärbt in allen 7 Design-Tokens (reines RGB-Recolor der Alphamaske). Kontaktblatt: `docs/logo-variants-preview.png`.
+- Die alte `public/OHC Logo.png` (Open-Health-Club-Platzhalter, 3,2 MB) wurde entfernt — seit Phase H von nichts mehr referenziert.
 
 ---
 

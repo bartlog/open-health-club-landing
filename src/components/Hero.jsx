@@ -1,54 +1,64 @@
 import React from 'react'
-import { TrendingUp, Puzzle, BookOpen } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-
-const tiles = [
-  { key: 'tile1', icon: TrendingUp, color: 'peach' },
-  { key: 'tile2', icon: Puzzle, color: 'sage' },
-  { key: 'tile3', icon: BookOpen, color: 'peach' },
-]
+import BrandMotif from './BrandMotif'
+import PhotoPlaceholder from './PhotoPlaceholder'
+import { photoAssets } from '../content/photoAssets'
 
 export default function Hero() {
-  const { t } = useLanguage()
+  const { tr } = useLanguage()
+  const { eyebrow, h1, subline, primaryCta, secondaryCta, supportingLine } = tr.hero
+
   return (
-    <section className="bg-gradient-to-b from-cream to-cream-dark">
-      <div className="max-w-6xl mx-auto px-6 py-20 lg:py-28">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-xs uppercase tracking-widest text-peach font-semibold mb-4">
-              {t('hero.eyebrow')}
-            </p>
-            <h1 className="font-playfair text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-tight text-slate-900">
-              {t('hero.h1')}
-            </h1>
-            <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl">
-              {t('hero.p')}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href="#form" className="inline-flex items-center px-7 py-3.5 bg-peach text-white font-medium rounded-full shadow-sm hover:bg-peach-dark transition-colors">
-                {t('hero.cta')}
-              </a>
-              <a href="#features" className="inline-flex items-center px-7 py-3.5 border border-slate-300 rounded-full text-slate-700 hover:border-peach hover:text-peach transition-colors">
-                {t('hero.learnMore')}
-              </a>
-            </div>
+    <section id="top" className="relative overflow-hidden bg-bone">
+      <div className="relative mx-auto grid max-w-content gap-12 px-6 py-section-loose sm:py-section-loose-lg lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="text-center lg:text-left">
+          <p className="mb-4 font-body text-xs font-semibold uppercase tracking-widest text-ink">
+            {eyebrow}
+          </p>
+          <h1 className="font-display text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl">
+            {h1}
+          </h1>
+          <p className="mx-auto mt-6 max-w-reading font-body text-lg leading-relaxed text-mutedInk lg:mx-0 sm:text-xl">
+            {subline}
+          </p>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+            <a
+              href="#fuer-coaches"
+              className="inline-flex w-full items-center justify-center rounded-btn bg-ink px-7 py-3.5 font-body font-medium text-paper transition-colors hover:bg-mutedInk sm:w-auto"
+            >
+              {primaryCta}
+            </a>
+            <a
+              href="#warum-ono"
+              className="inline-flex w-full items-center justify-center rounded-btn border border-border px-7 py-3.5 font-body font-medium text-ink transition-colors hover:border-ink sm:w-auto"
+            >
+              {secondaryCta}
+            </a>
           </div>
 
-          <div className="relative flex items-center justify-center py-8">
-            <div className="relative w-full max-w-sm mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-peach-light via-cream to-sage-light rounded-3xl opacity-60" />
-              <div className="relative p-8 grid grid-cols-3 gap-4">
-                {tiles.map(({ key, icon: Icon, color }) => (
-                  <div key={key} className="flex flex-col items-center gap-3 bg-white/80 rounded-2xl p-4 shadow-sm">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${color === 'peach' ? 'bg-peach-light text-peach-dark' : 'bg-sage-light text-sage-dark'}`}>
-                      <Icon size={24} />
-                    </div>
-                    <span className="text-xs font-medium text-slate-600 text-center leading-tight">{t(`hero.${key}`)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <p className="mt-6 font-body text-sm text-mutedInk">{supportingLine}</p>
+        </div>
+
+        {/* Bildbrief (voll): docs/photo-assets.md#1-hero. Kurzfassung: editoriales,
+            authentisches Foto einer/eines Health Coach in ruhiger, moderner Gesprächs-/
+            Arbeitssituation, natürliches Licht, europäisches Umfeld, warm & glaubwürdig.
+            Keine Yoga-/Fitness-Ästhetik, keine Arztpraxis, kein SaaS-Laptop-Stockfoto,
+            kein Handshake-Motiv. Geplanter Dateiname: hero-health-coach.jpg. */}
+        <div className="relative lg:translate-y-6">
+          <BrandMotif
+            size={260}
+            strokeWidth={20}
+            className="pointer-events-none absolute -bottom-10 -left-10 -z-10 text-signalClay/30"
+          />
+          <PhotoPlaceholder
+            label={photoAssets.hero.label}
+            aspect={photoAssets.hero.aspect}
+            focal={photoAssets.hero.focal}
+            src={photoAssets.hero.src}
+            alt={photoAssets.hero.alt}
+            className="w-full"
+          />
         </div>
       </div>
     </section>
