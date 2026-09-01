@@ -4,36 +4,40 @@
 
 Die aktuelle Landingpage (live auf `openhealthclub.com`) ist eine breite Brand-/Vision-Seite mit 11 Sections auf einer Longpage, inkl. gleichberechtigt eingebundener Partner-Section und einer großen Roadmap-Section. Ziel dieses Auftrags ist ein reiner **Planungsauftrag** (keine Implementierung), der beschreibt, wie die Seite zu einer fokussierten, validierungsstarken **Founding-Cohort-Landingpage für aktive Health Coaches** weiterentwickelt wird — kürzer, ruhiger, konkreter, stärker auf Bewerbung + Zahlungsbereitschaft (€290/8 Wochen) ausgerichtet. Die Partner-Story verschwindet nicht, sondern wird auf eine eigene Partner-Seite ausgelagert; Partner-Vorteile bleiben aber als Day-1-Member-Benefit Teil des Founding-Angebots.
 
-Verbindliche Quellen: `ono_health_single_source_of_truth.md` (vollständig gelesen) und `Plan.md` (vollständig gelesen, Paket 6A). Der aktuelle Code-Stand (`App.jsx`, alle Section-Komponenten, `src/i18n/de.js`) wurde vollständig eingesehen — er stammt aus derselben laufenden Session und ist exakt aktuell.
+Verbindliche Quellen: `ono_health_single_source_of_truth.md` und `Plan.md` (Paket 6A), beide vollständig gelesen. Der aktuelle Code-Stand (`App.jsx`, alle Section-Komponenten, `src/i18n/de.js`) wurde vollständig eingesehen.
 
-Dieses Dokument selbst ist der angeforderte Output (Struktur A–Z). Es verändert keine anderen Dateien, installiert keine Dependencies und finalisiert keine Copy, wo der Auftrag ausdrücklich Varianten zur Prüfung verlangt (insb. Hero, Abschnitt G).
+**Diese Fassung ersetzt die Erstversion vollständig.** Sie konsolidiert 21 finale Entscheidungen aus dem Review-Auftrag vom 2026-08-31 — frühere offene Fragen (Hero, Value Architecture, Mission-Darstellung, ScopeNote-Platzierung, Team-Blocker-Status, Partner-Pillar-Anzahl, Technik-Bewertung Partner-Seite u. a.) sind darin final entschieden und in den jeweiligen Abschnitten eingearbeitet, nicht mehr als offene Punkte geführt. Verbleibende offene Punkte stehen ausschließlich in Abschnitt W.
+
+Dieses Dokument selbst ist der angeforderte Output (Struktur A–Z). Es verändert keine anderen Dateien, installiert keine Dependencies und nimmt keine Implementierung vor.
 
 ---
 
 ## A. Executive Summary
 
-1. Die Seite wird von 11 gleichrangigen Sections auf **12 fokussierte Blöcke** reduziert, wobei zwei aktuell große Sections (Value Architecture, Roadmap/„Wohin wir wollen") aus dem Hauptflow **entfernt** und drei neue, konversionsrelevante Sections (Founding Cohort, Fit/Nicht-Fit, Team) **hinzukommen**.
-2. Partner wird technisch und strategisch entkoppelt: eigene Seite statt Anchor-Section, empfohlen als **Vite-Multi-Page-Setup im selben Repo** (kein Router, kein neues Deployment, siehe S).
-3. Die Founding Cohort (8 Wochen, 24 Coaches, €290) ist eine **neue kommerzielle Information**, die aktuell nirgends in der SSOT existiert — das ist der inhaltlich größte Einzel-Change dieses Auftrags und muss von Sol strategisch freigegeben werden, bevor er live geht.
-4. Die „Wer hinter ono steht"-Section ist **technisch blockiert**: es liegen aktuell keine verifizierten Founder-Namen, -Fotos oder -Bios im Projekt vor (bereits in `docs/photo-assets.md`#4 als offener Punkt dokumentiert). Diese Section kann erst geplant, aber nicht gebaut werden.
-5. Der Day-1-Bereich („So funktioniert ono") kehrt eine in dieser Session mehrfach bewusst verstärkte Design-Entscheidung um: Peer-Circles-Foto soll künftig **kleiner/unterstützend** statt dominant sein (Text 55–60 % / Bild 40–45 % statt bisher umgekehrt). Das wird explizit als Richtungswechsel markiert, nicht stillschweigend übernommen.
-6. Zwei Copy-Fragen bleiben laut Auftrag ausdrücklich offen und werden **nicht** von mir final entschieden: die Hero-Variante (Abschnitt G) und einzelne FAQ-/Founding-Cohort-Formulierungen, die noch Sol-Review brauchen.
-7. Kein neues strukturelles Tooling: kein Router, keine Payment-Library, kein CMS. Die einzige neue Build-Konfiguration ist Vites native Multi-Page-Unterstützung (Standard-Vite-Feature, keine Dependency).
-8. Empfehlung: 14 kleine, unabhängig reviewbare Phasen statt einer großen Umsetzung (siehe X).
+1. Die Seite wird von 11 gleichrangigen Sections auf **12 fokussierte Blöcke** reduziert (siehe E). `ValueArchitecture.jsx`, `FutureSection.jsx` und `ScopeNote.jsx` entfallen aus dem Homepage-Hauptflow; `FoundingCohortSection.jsx`, `FitSection.jsx`, `ApplicationSection.jsx` (neu, eigenständig — siehe Entscheidung 4) und `TeamSection.jsx` kommen hinzu.
+2. Partner wird technisch und strategisch entkoppelt: eigene Seite statt Anchor-Section. Code-Basis bleibt ein gemeinsames Repo (Vite Multi-Page); die Hosting-/URL-Frage (Pfad vs. eigene Subdomain) ist strategisch in Richtung eigener Subdomain entschieden, technisch aber noch zu verifizieren (siehe S).
+3. Die Founding Cohort (8 Wochen, max./Ziel 24 Coaches, €290 einmalig zzgl. USt.) ist eine neue kommerzielle Information, die aktuell nirgends in der SSOT existiert — größter inhaltlicher Einzel-Change, SSOT-Nachtrag zwingend vor Live-Gang (siehe U).
+4. Die „Wer hinter ono steht"-Section ist **kein Entwicklungs-Blocker mehr**: Sie wird mit Text-/Bild-/Rollen-Platzhaltern gebaut. Reale Founder-Inhalte sind aber **Launch-Prerequisite**, keine erfundenen Personen/Bios (siehe L, Y).
+5. Der Day-1-Bereich („So funktioniert ono") kehrt eine zuvor bewusst verstärkte Design-Entscheidung um: Peer-Circles-Foto wird künftig kleiner/unterstützend statt dominant (Text 55–60 % / Bild 40–45 %).
+6. Alle vormals offenen strategischen Fragen dieser Session (Hero-Variante, Value-Architecture-Streichung, Mission-Darstellung, ScopeNote-Abschwächung, Partner-Pillar-Anzahl, Team-Blocker-Status, Preislogik) sind jetzt final entschieden — siehe jeweilige Abschnitte. Verbleibende offene Punkte ausschließlich in W.
+7. Kein neues strukturelles Tooling: kein Router, keine Payment-Library, kein CMS, keine Analytics-Library (V1-Non-Goal, siehe T).
+8. **DE und EN werden zum Launch vollständig und konsistent gepflegt** — kein „DE live, EN nur strukturell" mehr (siehe B, U).
+9. Nach finaler Freigabe werden wirklich obsolete Komponenten/i18n-Keys sauber gelöscht statt als toter Code im Repo zu verbleiben — Git ist das Archiv (siehe V).
+10. Empfehlung: kleine, unabhängig reviewbare Phasen statt einer großen Umsetzung (siehe X), mit klar getrennten Launch-Prerequisites (siehe Y).
 
 ---
 
 ## B. Was bleibt auf der Coach-Homepage
 
-- Grundarchitektur: Vite 5 + React 18 + Tailwind, Single-Page ohne Router, `LanguageContext`-i18n (DE live, EN strukturell gepflegt).
+- Grundarchitektur: Vite 5 + React 18 + Tailwind, kein Router, `LanguageContext`-i18n.
+- **DE und EN werden zum Launch vollständig und konsistent gepflegt** — beide Sprachen ohne fehlende Keys, kein deutscher Fallback in englischen Flows (Entscheidung 16, ersetzt die bisherige „DE live / EN nur strukturell"-Prämisse).
 - Design-System vollständig: Ink/Bone/Paper/Muted-Ink/Border/Signal-Clay/Research-Blue, Instrument Serif + Geist, `BrandMotif`, `PhotoPlaceholder`, Spacing-/Radius-Tokens, editorialer Stil ohne SaaS-Cards.
-- Hero-Bild (aktuelles Foto der drei Health Coaches im Gespräch) — Visual bleibt, wird nicht neu beschafft.
-- Peer-Circles-Foto — bleibt im Einsatz, nur Größenverhältnis ändert sich (siehe H).
+- Hero-Bild, Peer-Circles-Foto — bleiben im Einsatz (Peer-Circles-Größenverhältnis ändert sich, siehe H).
 - Formspree-Backend für das Bewerbungsformular (`mzebbkea`), Formular-Pattern (inline, kein Modal, kein Wizard).
-- Footer-Grundgerüst, `LegalModal`, Impressum/Datenschutz-Inhalte (DE).
-- Qualitätsprinzipien-Logik (Evidence/Curation/Progress/Generosity/Integrity) — bleibt inhaltlich, wird nur auf 3 Kern- + 2 Support-Werte umgewichtet, nicht ersetzt.
-- FAQ-Accordion-Pattern (`ChevronDown`, `aria-expanded`) — Komponente bleibt, Fragenliste wird gekürzt/ausgetauscht.
-- „Für wen ono gedacht ist"-Grundidee inkl. Wedge+Umbrella-Logik (Health Coaches primär, angrenzende Health Professionals klein/optional erwähnt) — wird zum Fit/Nicht-Fit-Block ausgebaut, nicht verworfen.
+- Footer-Grundgerüst, `LegalModal`, Impressum/Datenschutz-Inhalte (DE) — vor Launch zusätzlich auf die neuen Formularfelder geprüft (siehe Entscheidung 18, Y).
+- Qualitätsprinzipien-Logik — bleibt inhaltlich, wird auf 3 Kern- + 2 Support-Werte umgewichtet.
+- FAQ-Accordion-Pattern — Komponente bleibt, Fragenliste wird angepasst (siehe P, inkl. neuer Health-Professionals-Antwort).
+- „Für wen ono gedacht ist" wird zum reinen Fit/Nicht-Fit-Block (siehe K) — die Health-Professionals-Offenheit lebt ab jetzt in der FAQ, nicht mehr hier (siehe Entscheidung 1).
 
 ---
 
@@ -41,46 +45,48 @@ Dieses Dokument selbst ist der angeforderte Output (Struktur A–Z). Es verände
 
 | Entfällt | Wohin |
 |---|---|
-| `ValueArchitecture.jsx` (CONNECT·GROW·KNOW·ACCESS) als eigene Section im Hauptflow | Konzept bleibt intern gültig (SSOT §17 bleibt als Hintergrund-Value-Architecture bestehen), wird aber **nicht mehr als eigener Homepage-Block gerendert** — die Zielstruktur des Auftrags (12 Punkte) enthält ihn nicht mehr. **Das ist eine Inferenz meinerseits, kein expliziter Auftragspunkt — siehe W.** |
-| `FutureSection.jsx` („Wohin wir wollen", Als-Nächstes/Perspektivisch) als eigene Section | Auf **eine** FAQ-Antwort verdichtet: „Wie geht es nach der Founding Cohort weiter?" (siehe P) |
-| `PartnerSection.jsx` als Anchor-Section auf der Coach-Homepage | Ausgelagert auf neue Partner-Seite (siehe R) |
-| `PartnerContactForm.jsx`-Einbindung auf der Coach-Homepage | Zieht mit auf die Partner-Seite um |
-| Header-Nav-Punkte „Ausblick" und „Für Partner" | Entfallen ersatzlos aus der Hauptnavigation (siehe Abschnitt 2 des Auftrags) |
-| `mission`-Block („Warum wir ono bauen", aktuelle `MissionFaqSection`-Kopfzeile) als eigenständiger Purpose-Absatz | Die Zielstruktur (12 Punkte) führt keine separate Mission-Section mehr — Trust-Funktion wandert zu „Wer hinter ono steht" (Team) und zum neuen, kompakten Final-CTA-Block. **Auch das ist eine Inferenz — siehe W.** |
-| Footer-mäßige Erwähnung von Partner-Details/Roadmap (aktuell ohnehin nicht vorhanden) | Footer bleibt minimal, nur `Für Partner`-Link auf die neue Seite |
+| `ValueArchitecture.jsx` (CONNECT·GROW·KNOW·ACCESS) als eigene Section | **Entschieden (nicht mehr offen):** Konzept bleibt als interne strategische Value-Architecture in der SSOT bestehen, wird aber nicht mehr als Homepage-Block gerendert. Mögliche Wiederverwendung auf der Partner-Seite ist eine kleine offene Implementierungsfrage, kein strategischer Vorbehalt mehr (siehe W). |
+| `FutureSection.jsx` („Wohin wir wollen") | Auf **eine** FAQ-Antwort verdichtet (siehe P). |
+| `ScopeNote.jsx` (Health-Coaching-bewusst-weit-gedacht-Block) | **Entschieden:** Section entfällt komplett aus dem Hauptflow. Inhalt wird — mit dem in Entscheidung 1 vorgegebenen, verbindlichen Wortlaut — vollständig in FAQ-Frage 3 „Wer kann teilnehmen?" integriert (siehe K, P). |
+| `PartnerSection.jsx` als Anchor-Section | Ausgelagert auf neue Partner-Seite (siehe R). |
+| `PartnerContactForm.jsx`-Einbindung auf der Coach-Homepage | Zieht mit auf die Partner-Seite um. |
+| Header-Nav-Punkte „Ausblick" und „Für Partner" | Entfallen ersatzlos aus der Hauptnavigation. |
+| `mission`-Block als eigenständiger Purpose-Absatz | **Entschieden:** keine eigene Mission-Section mehr. 1–2 kurze Purpose-Sätze wandern in die Team-Section (siehe L, Entscheidung 3). |
+| Bewerbungsformular als Teil der Founding-Cohort-Section | **Entschieden:** eigene `ApplicationSection.jsx` (siehe Entscheidung 4, F, M). |
 
 ---
 
 ## D. Was neu hinzukommt
 
-1. **Founding-Cohort-Section** — konkretes Angebot mit Preis, Dauer, Plätzen, „Auf einen Blick"-Faktenblock, CTA + Microcopy zur unverbindlichen Bewerbung.
-2. **Fit/Nicht-Fit-Block** — Erweiterung der bestehenden „Für wen"-Kriterienliste um einen expliziten Nicht-Fit-Teil.
-3. **Team-Section** — Founder-Portraits, Namen, Rollen, 1–2 Sätze, gemeinsamer Vertrauenssatz. **Blockiert bis reale Founder-Daten vorliegen.**
-4. **Zwei neue Formularfelder**: „Existing Spend" (Mehrfachauswahl) und „Zahlungsbereitschaft €290" (Single-Choice).
-5. **Neuer Success-State-Text** (Bewerbung unverbindlich, Zahlung erst nach Aufnahme/Bestätigung).
-6. **Neue FAQ-Antwort** zur Zukunft nach der Founding Cohort (ersetzt die große Roadmap-Section inhaltlich).
-7. **Eigenständiger, kompakter Final-CTA-Block** (getrennt von FAQ).
-8. **Separate Partner-Seite** (neue Route/neuer Build-Entry, Abschnitt R/S).
-9. **Partner-Vorteile als Day-1-Benefit-Zeile** innerhalb der Founding-Cohort-Section (nicht als eigene Section).
+1. **Founding-Cohort-Section** — Angebot, Preis (€290 zzgl. USt.), Dauer, Plätze, „Auf einen Blick"-Faktenblock, CTA (verlinkt/scrollt zur Bewerbung), Microcopy zur Unverbindlichkeit. Enthält **kein** Formular mehr (siehe Entscheidung 4).
+2. **Fit/Nicht-Fit-Block** (`FitSection.jsx`).
+3. **Eigenständige `ApplicationSection.jsx`** — Rubrik, kurze Bewerbungseinleitung, Qualifikations-/Auswahlhinweis, `CoachApplicationForm` (siehe M).
+4. **Team-Section** (`TeamSection.jsx`) — mit Entwicklungs-Platzhaltern gebaut, reale Founder-Inhalte sind Launch-Prerequisite (siehe L, Y). Enthält zusätzlich 1–2 kurze Purpose-Sätze (Mission-Ersatz, siehe Entscheidung 3).
+5. **Zwei neue Formularfelder**: „Existing Spend" (Mehrfachauswahl, mit UX-Regel gegen gleichzeitige „aktuell nichts davon"-Auswahl) und „Zahlungsbereitschaft €290" (Single-Choice) — siehe M.
+6. **Neuer Success-State-Text**.
+7. **Neue FAQ-Antwort** zur Zukunft nach der Founding Cohort; **FAQ-Frage 3 trägt neu den vollständigen Health-Professionals-Openness-Text** (ersetzt `ScopeNote.jsx`, siehe P).
+8. **Eigenständiger, kompakter Final-CTA-Block**.
+9. **Separate Partner-Seite** — Code im selben Repo, Hosting-/URL-Frage siehe S.
+10. **Partner-Vorteile als Day-1-Benefit-Zeile** innerhalb der Founding-Cohort-Section, bezeichnet als **„Ausgewählte Partner-Vorteile"** (nicht als eigenständiges Produkt „ono Access" gebrandet, siehe Entscheidung 7, J).
 
 ---
 
-## E. Empfohlene neue Coach-Homepage-Struktur
+## E. Finale Coach-Homepage-Struktur
 
-1. Navigation (Header)
+1. Header / Navigation
 2. Hero
 3. Problem / Realität
 4. So funktioniert ono (Netzwerk → Peer Circles → Sessions als ein System)
 5. Warum ono anders ist (Kuratiert · Evidence-informed · Fortschrittsorientiert)
-6. Founding Cohort (Angebot, Preis, Auf-einen-Blick, CTA, inkl. Partner-Benefit-Zeile)
+6. Founding Cohort (Angebot, Preis, Auf-einen-Blick, CTA, inkl. Partner-Benefit-Zeile — ohne Formular)
 7. Für wen ono gedacht ist (Fit / Nicht-Fit)
-8. Wer hinter ono steht (Team) — **blockiert**
-9. Bewerbung (Formular)
-10. FAQ
+8. Wer hinter ono steht (Team, inkl. kurzer Purpose-Sätze)
+9. Bewerbung (`ApplicationSection.jsx`, eigenständig)
+10. FAQ (inkl. Health-Professionals-Antwort)
 11. Final CTA
 12. Footer
 
-Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
+**Explizit nicht mehr enthalten:** ScopeNote, Value Architecture, Roadmap/„Wohin wir wollen", Partner-Section, eigene Mission-Section.
 
 ---
 
@@ -88,38 +94,30 @@ Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
 
 | # | Bestehende Komponente | Neue/angepasste Komponente | Content-Auswirkung | Technische Auswirkung |
 |---|---|---|---|---|
-| Nav | `Header.jsx` | `Header.jsx` (angepasst) | Nav-Items reduziert auf 4 Links + 1 CTA, kein Partner/Ausblick-Anchor mehr | `NAV_ITEMS`-Array kürzen, `nav.cta`-Text ändern, Footer-Partnerlink-Ziel ändert sich (siehe Q) |
-| Hero | `Hero.jsx` | `Hero.jsx` (angepasst) | Neue Subline, neuer Primary-CTA-Text, neue Trust-/Qualifier-Line unter Hero; H1/Eyebrow **offen**, siehe G | Neues i18n-Feld `hero.qualifierLine`; Bild/Layout unverändert |
-| Realität | `RealitySection.jsx` | `RealitySection.jsx` (Content-Update) | 8-Punkte-Liste → 6 gruppierte Themenblöcke, neuer Abschlussgedanke als zusätzlicher Absatz | Struktur (editoriale Liste, kein Card-Grid) bleibt exakt gleich — reiner Content-Change in `reality.items`/neues `reality.closingThought` |
-| Warum ono (Value Architecture) | `ValueArchitecture.jsx` | **entfällt aus App.jsx** | CONNECT/GROW/KNOW/ACCESS nicht mehr als eigener Block sichtbar | Import aus `App.jsx` entfernen; Komponente/i18n-Key bleiben im Repo (nicht löschen — evtl. Wiederverwendung auf Partner-Seite, siehe W) |
-| Scope Note | `ScopeNote.jsx` | unverändert | keine | keine — Auftrag erwähnt diesen Block nicht, bleibt wie er ist |
-| Ab Start | `DayOneSection.jsx` | umbenannt zu z. B. `HowOnoWorksSection.jsx` | Neue Rubrik/Headline „Drei Ebenen. Ein professionelles Netzwerk.", neue verbindliche Zahlen (6 Coaches/alle 2 Wochen/75–90 Min/2 Sessions in 8 Wochen), neue Infozeilen je Ebene, WhatsApp-Aussage ergänzt | **Layout-Umkehr**: Peer-Circles-Bild von aktuell ~57 % auf ~40–45 % Breite reduzieren, geringere Bildhöhe, Text wird dominant (55–60 %) — Gegenteil der in dieser Session zuletzt verstärkten Bild-Dominanz, siehe H |
-| Qualitätsprinzipien | `PrinciplesSection.jsx` | Content-Update, evtl. umbenannt | 5 gleichwertige Werte → 3 Kernprinzipien (Kuratiert/Evidence-informed/Fortschritt) groß + „Professionalität · Integrität · Geben und Nehmen" klein als Support-Zeile | Struktur bleibt 2-spaltig editorial; `principles.items` auf 3 Haupteinträge reduzieren, neues kleines `principles.supportingLine`-Feld |
-| Wohin wir wollen | `FutureSection.jsx` | **entfällt aus App.jsx**, Inhalt zu 1 FAQ-Eintrag verdichtet | Roadmap-Detailliste verschwindet von der Seite, bleibt nur als FAQ-Antwort | Import aus `App.jsx` entfernen; Komponente/i18n bleiben im Repo als Referenz |
-| Founding Members | `FoundingMembersSection.jsx` | **gesplittet** in `FoundingCohortSection.jsx` (neu) + `FitSection.jsx` (umbenannt/reduziert) | Aktuelles „Für wen"-Intro + Kriterienliste wird zu Fit-Liste + neuer Nicht-Fit-Liste; Angebot/Preis/Termine/CTA wandern in die neue Founding-Cohort-Section | Zwei Komponenten statt einer; `founding`-i18n-Key wird zu `foundingCohort` + `fit` aufgeteilt; `CoachApplicationForm` bleibt inhaltlich in/an der Founding-Cohort-Section verankert (siehe M) |
-| — | — | `TeamSection.jsx` (neu) | Founder-Portraits + Trust-Satz | **Blockiert** — braucht reale Assets (siehe W) |
-| Für Partner | `PartnerSection.jsx` + `PartnerContactForm.jsx` | **umziehen auf neue Partner-Seite** | Inhalt bleibt weitgehend erhalten (Relevant Access/Learn/Educate/Pilot), Rahmen/Umgebung ändert sich | Neuer Build-Entry, siehe R/S |
-| Mission/FAQ/Final CTA | `MissionFaqSection.jsx` | **gesplittet** in `FaqSection.jsx` (neu, reduziert) + `FinalCtaSection.jsx` (neu) | Mission-Purpose-Absatz entfällt (siehe C); FAQ auf 6–7 Fragen reduziert; Final CTA wird eigener ruhiger Block mit Facts-Zeile | Zwei schlanke Komponenten statt einer; `mission`-i18n-Key entfällt, `faq` bleibt (gekürzt), neuer `finalCta`-Key |
-| Footer | `Footer.jsx` | Content-Update | Partner-Link zeigt neu auf `/partner` statt `#fuer-partner`; Inhalt bleibt sonst minimal | `href="#fuer-partner"` → `href="/partner"` bzw. `href="/partner/"` je nach Build-Setup (siehe S) |
+| Nav | `Header.jsx` | `Header.jsx` (angepasst) | Nav-Items reduziert auf 4 Links + 1 CTA | `NAV_ITEMS`-Array kürzen |
+| Hero | `Hero.jsx` | `Hero.jsx` (angepasst) | Eyebrow/H1 **final entschieden** (Variante A, siehe G), neue Subline/Trust-Line/CTA-Text | Neues i18n-Feld `hero.qualifierLine` |
+| Realität | `RealitySection.jsx` | Content-Update | 8-Punkte-Liste → 6 gruppierte Themenblöcke + Abschlussgedanke | reiner Content-Change |
+| Warum ono (Value Architecture) | `ValueArchitecture.jsx` | **entfällt aus App.jsx (entschieden)** | CONNECT/GROW/KNOW/ACCESS nicht mehr als Homepage-Block sichtbar | Import aus `App.jsx` entfernen; Komponente bleibt nur, falls auf Partner-Seite wiederverwendet (kleine offene Implementierungsfrage, siehe W), sonst nach Freigabe löschen (siehe V) |
+| Scope Note | `ScopeNote.jsx` | **entfällt komplett (entschieden)** | Inhalt vollständig in FAQ-Frage 3 integriert | Import aus `App.jsx` entfernen; Komponente + `scopeNote`-i18n-Key nach Freigabe löschen (siehe V) |
+| Ab Start | `DayOneSection.jsx` | umbenannt zu `HowOnoWorksSection.jsx` | neue Klammer-Headline, neue Infozeilen je Ebene (als Cohort-1-Testparameter markiert, siehe Entscheidung 10) | Layout-Umkehr: Peer-Circles-Bild ~57 % → ~40–45 % Breite (siehe H) |
+| Qualitätsprinzipien | `PrinciplesSection.jsx` | Content-Update | 5 gleichwertige Werte → 3 Kern- + 2 Support-Werte | Struktur bleibt 2-spaltig editorial |
+| Wohin wir wollen | `FutureSection.jsx` | **entfällt aus App.jsx** | zu 1 FAQ-Eintrag verdichtet | Import entfernen; nach Freigabe löschen (siehe V) |
+| Founding Members | `FoundingMembersSection.jsx` | **dreigeteilt (entschieden, Entscheidung 4):** `FoundingCohortSection.jsx` (Angebot, ohne Formular) + `FitSection.jsx` (Fit/Nicht-Fit) + `ApplicationSection.jsx` (Formular) | Aktuelles „Für wen"-Intro wird zu Fit/Nicht-Fit; Angebot/Preis/CTA in Founding-Cohort-Section; Formular in eigener Section | Drei Komponenten statt einer; `founding`-i18n-Key wird zu `foundingCohort` + `fit` + `application` aufgeteilt |
+| — | — | `TeamSection.jsx` (neu) | Founder-Portraits + Trust-Satz + kurze Purpose-Sätze (Mission-Ersatz) | **Kein Blocker mehr** — mit Platzhaltern gebaut, reale Inhalte sind Launch-Prerequisite (siehe L, Y) |
+| Für Partner | `PartnerSection.jsx` + `PartnerContactForm.jsx` | **umziehen auf neue Partner-Seite** | Vier Use-Cases final: Member Benefits · Educate · Learn · Pilot (siehe R) | Neuer Build-Entry, siehe S |
+| Mission/FAQ/Final CTA | `MissionFaqSection.jsx` | **gesplittet** in `FaqSection.jsx` + `FinalCtaSection.jsx` | Mission-Purpose-Absatz entfällt hier vollständig (wandert zu Team, siehe C); FAQ inkl. neuer Health-Professionals-Antwort | Zwei Komponenten; `mission`-i18n-Key entfällt, `faq` bleibt (angepasst), neuer `finalCta`-Key |
+| Footer | `Footer.jsx` | Content-Update | Partner-Link zeigt neu auf Partner-Seiten-URL (siehe S), LinkedIn-Link ergänzt (URL noch offen, siehe W) | je nach S-Ergebnis `href` anpassen |
 
 ---
 
-## G. Hero-Variantenvergleich
+## G. Hero — final entschieden
 
-| Kriterium | Variante A (bisherig) | Variante B (problemorientiert) | Variante B-natural |
-|---|---|---|---|
-| Eyebrow | „Das professionelle Netzwerk für Health Coaches" | „Das kuratierte Netzwerk für professionelle Health Coaches" | (wie B) |
-| H1 | „Als Health Coach vorankommen. Gemeinsam." | „Als Health Coach nicht mehr alles allein lösen." | „Du musst als Health Coach nicht alles allein lösen." |
-| Klarheit | Hoch — direkt, kurz, eindeutige Zielgruppe | Hoch — benennt das Problem direkt | Hoch, aber informeller Ton (Du-Ansprache im Imperativ-Kontext) |
-| Conversion für Founding Cohort | Solide, aber eher Marken-/Outcome-orientiert als Pain-orientiert — konvertiert über Aspiration | Potenziell stärker, da Pain-Point sofort benannt wird (Performance-Marketing-Logik: Schmerz zieht oft besser als Aspiration) | Ähnlich wie B, zusätzlich emotional näher durch direkte Anrede |
-| Brand Fit | Sehr hoch — SSOT-wörtlich (§39), passt zu „Sage/Connector"-Archetyp, „grounded" | Mittel — „professionelle Health Coaches" doppelt sich mit Eyebrow, dadurch leicht redundant | Niedrig-mittel — Umgangston reibt sich mit SSOT-Brand-Personality „nicht guruhaft, nicht wellnessig" |
-| Professionalität | Hoch | Hoch | Mittel — die Du-Anrede + „musst nicht" wirkt weniger wie professionelles B2B-Netzwerk, mehr wie Coaching-für-Coaches-Ansprache |
-| Risiko „Support Group" | Niedrig — „vorankommen" ist fortschrittsorientiert, nicht trostorientiert | **Mittel** — „nicht mehr allein lösen müssen" ist nah an Selbsthilfe-/Isolations-Framing | **Hoch** — „Du musst nicht mehr allein sein" ist ein klassisches Self-Help-/Support-Group-Muster |
-| Risiko „zu generisch" | Niedrig-mittel — „vorankommen. Gemeinsam." ist etwas abstrakt, aber durch Kategorie-Eyebrow klar verankert | Niedrig — sehr konkret benannt | Niedrig — ebenfalls konkret |
+Eyebrow: **„Das professionelle Netzwerk für Health Coaches"**
+H1: **„Als Health Coach vorankommen. Gemeinsam."**
 
-**Empfehlung:** Variante A als H1 beibehalten — sie ist SSOT-verankert (§39, bereits Teil der Akzeptanzkriterien §56), hat das mit Abstand niedrigste „Support Group"-Risiko und passt am besten zum Brand-Archetyp (Sage/Connector, „grounded", nicht „guruhaft/wellnessig"). Variante B-natural wird **nicht** empfohlen — höchstes Support-Group-Risiko bei gleichzeitig informellerem, weniger professionellem Ton, was der explizit gewünschten Zahlungsbereitschafts-/Founding-Cohort-Positionierung eher schadet als hilft.
+Keine weitere Variantenentscheidung nötig. Pain-Orientierung wird über Subline, Reality-Section, Founding-Angebot und Final CTA transportiert, nicht über den Hero-H1.
 
-**Kompromissvorschlag, falls mehr Pain-Orientierung gewünscht ist:** Eyebrow von Variante B übernehmen („Das kuratierte Netzwerk für professionelle Health Coaches" — verstärkt das neue Kernprinzip „Kuratiert" aus Abschnitt 6 des Auftrags), H1 aus Variante A behalten. Das kombiniert die stärkere Kuratations-Betonung mit dem risikoärmeren H1. Diese Entscheidung liegt bei Sol — hier nicht final gesetzt.
+*Zur Nachvollziehbarkeit, nicht mehr handlungsrelevant:* eine problemorientierte Variante („… nicht mehr alles allein lösen müssen") wurde geprüft und verworfen — höheres „Support-Group"-Framing-Risiko, informellerer Ton passt schlechter zum Sage/Connector-Brand-Archetyp der SSOT. Diese Prüfung ist abgeschlossen.
 
 ---
 
@@ -127,46 +125,51 @@ Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
 
 **Netzwerk → Peer Circles → Sessions als ein zusammenhängendes System**, nicht drei isolierte Produkte:
 
-- Gemeinsame Klammer-Headline „Drei Ebenen. Ein professionelles Netzwerk." + eine einleitende Erklärung, wie die drei Ebenen ineinandergreifen (kontinuierlich → wiederkehrend fest → punktuell hochwertig).
-- **ono Network**: bleibt textnaher Intro-Layer (wie aktuell umgesetzt), neue Aussage „Die Technologie ist bewusst einfach. Das Produkt ist der Austausch." wird ergänzt, Infozeile „WhatsApp zum Start · moderiert · laufender Austausch".
-- **ono Peer Circles bleibt das Signature-Format** — visuell weiterhin das stärkste Element der Section, aber **nicht mehr das dominante Bild-Element der ganzen Seite**: Verhältnis auf ca. 55–60 % Text / 40–45 % Bild ändern, Bildhöhe reduzieren, 4:3-Crop beibehalten. Das ist eine bewusste **Umkehr** der zuletzt in dieser Session mehrfach verstärkten Bild-Dominanz (u. a. `lg:text-6xl`-Headline, Caption-unters-Foto-Pattern, breiterer Content-Container) — visuelle Dominanz entsteht künftig stärker über **Text-Präsenz und Position im Fließ** als über reine Bildfläche.
-- Neue verbindliche Zahlen als Infozeile: „6 Coaches · alle 2 Wochen · 75–90 Minuten · moderiert · Peer Feedback".
-- **ono Sessions**: bleibt sichtbar sekundär (Text, gedämpfte Farbe, wie aktuell), neue Infozeile „2 Sessions in 8 Wochen · fachlich oder unternehmerisch", Abschluss „Kurzer Input. Viel Austausch. Konkreter Transfer." bleibt.
-- Visuelle Hierarchie insgesamt: Netzwerk (leise) → Peer Circles (stärkstes Element der Section, aber austariert, nicht bildbeherrschend) → Sessions (leise) — das Grundprinzip „keine drei gleichwertigen Cards" bleibt zu 100 % erhalten, nur die Bild/Text-Balance verschiebt sich.
+- Gemeinsame Klammer-Headline „Drei Ebenen. Ein professionelles Netzwerk." + Erklärung, wie die drei Ebenen ineinandergreifen (kontinuierlich → wiederkehrend fest → punktuell hochwertig).
+- **ono Network**: bleibt textnaher Intro-Layer, neue Aussage „Die Technologie ist bewusst einfach. Das Produkt ist der Austausch.", Infozeile „WhatsApp zum Start · moderiert · laufender Austausch".
+- **ono Peer Circles** bleibt das Signature-Format und visuell stärkstes Element der Section, aber **nicht mehr das dominante Bild-Element der Seite**: Verhältnis auf ca. 55–60 % Text / 40–45 % Bild, Bildhöhe reduziert, 4:3-Crop beibehalten. Bewusste Umkehr der zuvor verstärkten Bild-Dominanz.
+- Zahlen als Infozeile: „6 Coaches · alle 2 Wochen · 75–90 Minuten · moderiert · Peer Feedback" — **Hinweis:** Dies sind die Cohort-1-Testparameter (siehe Entscheidung 10, I). An dieser Stelle als illustratives „So sieht ein Circle aus"-Beispiel formulieren, nicht als für alle Zeit fixierte Produktzusage.
+- **ono Sessions**: bleibt sichtbar sekundär, Infozeile „2 Sessions in 8 Wochen · fachlich oder unternehmerisch" (ebenfalls Cohort-1-Parameter), Abschluss „Kurzer Input. Viel Austausch. Konkreter Transfer."
+- Visuelle Hierarchie: Netzwerk (leise) → Peer Circles (stärkstes Element, austariert) → Sessions (leise).
 
 ---
 
 ## I. Founding-Cohort-Darstellung
 
-**Angebot:** ono Network (laufend) + 1 fester Peer Circle (6 Coaches, alle 2 Wochen, 75–90 Min) + 2 ono Sessions in 8 Wochen + kuratierte Introductions + direkter Einfluss auf ono + ausgewählte Partner-Vorteile.
+**Angebot:** ono Network (laufend) + 1 fester Peer Circle + 2 ono Sessions in 8 Wochen + kuratierte Introductions + direkter Einfluss auf ono + ausgewählte Partner-Vorteile (siehe J).
 
-**Preis:** €290 einmalig, Bewerbung unverbindlich, Zahlung erst nach Aufnahme + verbindlicher Bestätigung.
+**Preis:** **€290 einmalig zzgl. USt.** — Bewerbung unverbindlich, Zahlung erst nach Aufnahme + verbindlicher Bestätigung.
 
 **Zeit:** ca. 4 Std./Monat fester Aufwand + freiwilliger Netzwerk-Austausch.
 
-**Plätze:** 24 Founding Members (4 Circles × 6).
+**Plätze:** Öffentlich kommuniziert als **„24 Plätze"**. Intern: Maximal-/Zielgröße 24 (4 Circles à 6) — **die Cohort muss nicht zwanghaft exakt 24 Teilnehmer:innen erreichen, Qualität geht vor vollständiger Auslastung** (siehe Entscheidung 11).
 
-**CTA:** „Als Founding Member bewerben" (durchgängig identisch mit Header-/Final-CTA, keine abweichende „Jetzt buchen"-Sprache).
+**CTA:** „Als Founding Member bewerben" — führt zur eigenständigen `ApplicationSection.jsx` (kein Formular in dieser Section, siehe Entscheidung 4).
 
-**Risiko „Kursprodukt":** hoch, wenn nicht bewusst gegengesteuert — 8 Wochen + Preis + „Plätze" klingt strukturell wie ein Kurs/Bootcamp.
+**Parameter-Einordnung (Entscheidung 10):** 8 Wochen, max. 24 Coaches, 4 Circles à 6, alle 2 Wochen, 75–90 Min., 2 Sessions, €290 sind **Founding-Cohort-1-Testparameter (Validation Hypothesis)**, keine dauerhafte ono-Produktdefinition. Die dauerhafte Produktlogik (Network, kleine feste Peer Circles, Sessions, Partner-Vorteile) bleibt davon unabhängig gültig — spätere Cohorts können andere Parameter haben. Copy in dieser Section sollte das nicht explizit ausformulieren (wirkt sonst unsicher), aber SSOT und interne Doku müssen die Trennung sauber führen (siehe U).
 
-**Gegenmaßnahmen (verbindlich einzuplanen):**
-- Keine Modul-/Curriculum-Sprache („Woche 1: …", „Modul 2: …") — Zeitangaben bleiben Rahmenfakten, keine Lernpfad-Darstellung.
-- Keine Vorher-Nachher-/Transformationsversprechen, keine Testimonial-Zitate im Kurs-Stil.
-- CTA-Button bleibt visuell identisch mit allen anderen CTAs der Seite (kein „Jetzt kaufen"-Styling, keine Preis-Badge/Ribbon-Optik).
-- „Auf einen Blick"-Fakten als ruhige Definitionsliste (wie bestehende `dl`-Patterns im Code, z. B. Partner-Pillars), **nicht** als Preistabelle/Pricing-Card mit Häkchen-Liste.
-- Copy rahmt die Cohort explizit als „erste gemeinsame Startphase des Netzwerks", nicht als „Programm" — Formulierung „Starte mit uns in die erste ono Gruppe." (oder Alternative) statt „Melde dich für unser 8-Wochen-Programm an."
-- Kein Countdown-Timer, keine „nur noch X Plätze frei"-Dringlichkeits-UI (SSOT §42 verbietet ohnehin künstliche FOMO).
+**Risiko „Kursprodukt":** hoch, wenn nicht bewusst gegengesteuert.
+
+**Gegenmaßnahmen (verbindlich):**
+- Keine Modul-/Curriculum-Sprache, keine Lernpfad-Darstellung.
+- Keine Vorher-Nachher-/Transformationsversprechen, keine Kurs-Testimonials.
+- CTA-Button visuell identisch mit allen anderen CTAs (kein „Jetzt kaufen"-Styling, keine Preis-Badge).
+- „Auf einen Blick"-Fakten als ruhige Definitionsliste, nicht als Pricing-Card.
+- Copy rahmt die Cohort als „erste gemeinsame Startphase des Netzwerks", nicht als „Programm".
+- Kein Countdown, keine „nur noch X Plätze frei"-Dringlichkeits-UI.
 
 ---
 
 ## J. Partner-Benefits-Day-1-Integration
 
-- Wird **innerhalb** der Founding-Cohort-Section als 6. Angebotspunkt gelistet („ausgewählte Partner-Vorteile"), nicht als eigene Section auf der Coach-Homepage.
-- Einordnung als **„ono Access"** — wirtschaftlicher Zusatznutzen, ergänzender Member Benefit, ausdrücklich **kein** viertes gleichwertiges Kernprodukt neben Network/Peer Circles/Sessions.
-- Darstellung: eine Zeile/ein Listenpunkt mit 1 kurzem Satz + optional 2–3 Beispielkategorien inline (z. B. „Konferenzen, Weiterbildung, Diagnostik — unter anderem"), **keine** eigene Card-Reihe, kein Icon-Grid, kein „Rabattclub"-Look.
-- Öffentliche Copy vermeidet jede Aussage, dass Partner-Vorteile den Beitrag „ausgleichen" oder „kompensieren" — das interne Ziel (langfristige Kompensation eines Teils des späteren Mitgliedsbeitrags) bleibt strategisch intern (SSOT-Notiz, nicht Public Copy).
-- Qualitätsprinzip „Member Value first" wird 1:1 aus SSOT §33 übernommen, keine Neuformulierung nötig.
+- Innerhalb der Founding-Cohort-Section als Angebotspunkt gelistet, öffentlich bezeichnet als **„Ausgewählte Partner-Vorteile"** — **nicht** als eigenständiges Produkt „ono Access" gebrandet (Entscheidung 7, korrigiert gegenüber Erstversion dieses Plans).
+- Ausdrücklich **kein** viertes gleichwertiges Kernprodukt neben Network/Peer Circles/Sessions — die drei Kernexperience-Layer bleiben Network + Peer Circles + Sessions.
+- Darstellung: eine Zeile/ein Listenpunkt mit 1 kurzem Satz + optional 2–3 Beispielkategorien inline, keine eigene Card-Reihe, kein Icon-Grid, kein „Rabattclub"-Look.
+- Öffentliche Copy vermeidet jede Aussage, dass Partner-Vorteile den Beitrag „ausgleichen"/„kompensieren" — das interne Ziel bleibt strategisch intern.
+- Intern weiterhin der ACCESS-Value-Architecture zuordenbar (siehe C — Value Architecture bleibt als internes SSOT-Framing bestehen).
+- Qualitätsprinzip „Member Value first" 1:1 aus SSOT §33.
+- **Launch-Prerequisite (Entscheidung 14):** Vor Cohort-Start müssen tatsächlich bestätigte, relevante Partner-Angebote vorhanden sein — keine Fake-Partner, keine Wunschpartner als bestehende Benefits dargestellt. Eine kleine, hochwertige Auswahl reicht (siehe Y).
+- **Erweiterte Validierungslogik (Entscheidung 13):** siehe T.
 
 ---
 
@@ -174,7 +177,7 @@ Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
 
 **Rubrik:** „FÜR WEN ONO GEDACHT IST" · **Headline:** „Für Coaches, die Health Coaching bereits professionell betreiben."
 
-**Fit-Block** — Erweiterung der bestehenden `founding.items`-Liste (bereits inhaltlich vorhanden, nur Framing als „ono passt wahrscheinlich zu dir, wenn …" ergänzen):
+**Fit-Block:**
 - bereits mit zahlenden Klient:innen arbeitest
 - reale Coaching-Erfahrung mitbringst
 - Coaching professionell betreibst
@@ -183,16 +186,16 @@ Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
 - von starken Peers lernen möchtest
 - eigene Erfahrungen einbringst
 
-**Nicht-Fit-Block** — komplett neu, existiert aktuell nirgends im Code oder in der SSOT:
+**Nicht-Fit-Block:**
 - gerade erst mit der Ausbildung beginnst
 - primär kostenlose Leads/Reichweite suchst
 - nur Inhalte konsumieren willst
 - eine klassische Online-Fortbildung erwartest
 - einfach nur einer weiteren offenen Community beitreten möchtest
 
-**Wichtig, wie im Auftrag gefordert:** andere Health Professionals werden in Cohort 1 explizit **nicht** als gleichwertige Zielgruppe positioniert — die bestehende Wedge+Umbrella-Formulierung aus `ScopeNote`/`founding.scope` bleibt bestehen, wird hier aber nur **klein/optional** wiederholt: „Perspektivisch kann ono auch ausgewählte andere klientennah arbeitende Health Professionals einbeziehen. Zum Start konzentrieren wir uns bewusst auf Health Coaches." Das ist eine leichte Abschwächung gegenüber der aktuellen `ScopeNote`, die bewusst prominenter platziert ist (eigener Zweispalten-Block zwischen Value Architecture und Day-1) — **möglicher Widerspruch, siehe W.**
+**Health-Professionals-Offenheit (Entscheidung 1 — korrigiert gegenüber Erstversion):** Wird an dieser Stelle **bewusst nicht mehr ausgeführt**, um Redundanz zu vermeiden — vollständig behandelt in FAQ-Frage 3 (siehe P) mit dem dort verbindlich vorgegebenen Wortlaut. Die frühere Formulierung „Perspektivisch kann ono auch …" entfällt ersatzlos. Strategische Einordnung bleibt: Health Coaches sind der klare Kommunikations-Wedge; die Founding Cohort darf ausgewählte angrenzende Health Professionals aufnehmen, aber nicht gleich prominent wie Health Coaches in Hero/Hauptpositionierung; Fit entscheidet sich über professionelle Realität, klientennahe Arbeit, Haltung und Beitrag zum Netzwerk — nicht über Berufstitel.
 
-**Layout-Empfehlung:** zwei Spalten (Fit/Nicht-Fit nebeneinander auf Desktop, gestapelt auf Mobile) im bestehenden Divider-Pattern (wie `RealitySection`/`PrinciplesSection`), keine Card-Optik, Nicht-Fit-Liste in `mutedInk` statt `ink` für den gedämpften Ton.
+**Layout-Empfehlung:** zwei Spalten (Fit/Nicht-Fit nebeneinander auf Desktop, gestapelt auf Mobile), bestehendes Divider-Pattern, keine Card-Optik, Nicht-Fit-Liste in `mutedInk`.
 
 ---
 
@@ -200,31 +203,41 @@ Deckt sich mit der im Auftrag vorgegebenen Zielstruktur 1:1.
 
 **Rubrik:** „WER HINTER ONO STEHT" · **Headline:** „Ein Netzwerk ist nur so gut wie die Menschen, die es aufbauen."
 
-Pro Founder: Portrait, Name, Rolle, 1–2 Sätze. Gemeinsamer Trust-Satz: „Die Auswahl der Mitglieder, die Moderation der ersten Formate und die Weiterentwicklung von ono begleiten wir persönlich." — **nur verwenden, wenn operativ wahr** (expliziter Hinweis im Auftrag, hier nicht eigenmächtig bestätigt).
+Pro Founder: Portrait, Name, Rolle, 1–2 Sätze. Gemeinsamer Trust-Satz — **nur verwenden, wenn operativ wahr**.
 
-**Harter Blocker:** Es liegen aktuell **keine** verifizierten Founder-Namen, -Fotos oder -Bio-Sätze im Projekt vor. `docs/photo-assets.md`#4 dokumentiert das bereits für das Founders-Foto explizit als offenen Punkt („keine verifizierten Founder-Namen/Bios vorhanden"). Diese Section kann architektonisch/technisch vorbereitet, aber **nicht mit echtem Inhalt gebaut** werden, bevor diese Daten vorliegen. Sie sollte in der Implementierungsreihenfolge (siehe X) bewusst zuletzt bzw. optional/nachgelagert eingeplant werden, damit sie den restlichen Rollout nicht blockiert.
+**Zusätzlich (Entscheidung 3, Mission-Ersatz):** 1–2 kurze Purpose-Sätze, sinngemäß: „Wir bauen ono, weil professionelle Entwicklung im Health Coaching heute zu oft fragmentiert und allein stattfindet." Keine lange Mission-Abhandlung.
+
+**Status (Entscheidung 9 — korrigiert gegenüber Erstversion, war zuvor „harter Blocker"):** Die Section wird bereits in der Implementierung mit **Text-, Bild- und Rollen-/Bio-Platzhaltern** gebaut und ist damit **kein Entwicklungs-Blocker**. Platzhalter dürfen während Entwicklung/Review sichtbar sein, **dürfen aber nicht mit erfundenen Personen/Bios befüllt werden**. Reale Founder-Inhalte (Portrait, Name, Rolle, 1–2 Sätze) sind eine **Launch-Prerequisite**, kein Development-Blocker (siehe Y).
 
 ---
 
-## M. Bewerbungsformular / Validation
+## M. Bewerbung (`ApplicationSection.jsx`)
 
-Bestehendes `CoachApplicationForm.jsx` (Formspree `mzebbkea`) bleibt als Basis, wird um 2 Felder erweitert:
+**Struktur (Entscheidung 4):** eigenständige Section zwischen „Wer hinter ono steht" und FAQ (siehe E), bestehend aus Rubrik, kurzer Bewerbungseinleitung, Qualifikations-/Auswahlhinweis und `CoachApplicationForm`. Ist **nicht** Teil der Founding-Cohort-Section.
+
+**Felder:** Bestehendes `CoachApplicationForm.jsx` (Formspree `mzebbkea`) bleibt Basis.
 
 | # | Feld | Typ | Pflicht |
 |---|---|---|---|
-| 1 | Name | Text | Pflicht (bereits vorhanden) |
-| 2 | E-Mail | Text | Pflicht (bereits vorhanden) |
-| 3 | Website/LinkedIn | Text | **Empfehlung: optional lassen** (bereits so umgesetzt) — Pflicht-Setzen würde Coaches mit realer Praxis, aber schwacher Web-Präsenz unnötig herausfiltern; widerspricht dem Kern-ICP „reale Klient:innen-Erfahrung" wichtiger als „digitale Sichtbarkeit". Finale Entscheidung bei Sol. |
-| 4 | Coaching-Schwerpunkt | Freitext | Pflicht (bereits vorhanden) |
-| 5 | Arbeitest du bereits mit zahlenden Klient:innen? | Select, 4 Optionen (Ja regelmäßig / Ja gelegentlich / erste Klient:innen / noch nicht) | Pflicht — **Content-Update** ggü. aktuellem Ja/Nein-Select |
-| 6 | Größte professionelle Herausforderung | Freitext | Pflicht (bereits vorhanden, explizit „unbedingt behalten") |
-| 7 | Was suchst du in ono? | Freitext | Pflicht (bereits vorhanden) |
-| 8 | Existing Spend | **Neu**, Mehrfachauswahl (Checkboxen): Fortbildungen / Business Coaching-Mentoring / Supervision-Intervision / Communities-Netzwerke / Tools-Software / Fachveranstaltungen / aktuell nichts davon / Sonstiges | Pflicht (mind. 1 Auswahl) |
-| 9 | Zahlungsbereitschaft €290 | **Neu**, Single-Choice (Radio): Ja / Grundsätzlich ja, möchte vorher klären / Nein | Pflicht |
+| 1 | Name | Text | Pflicht |
+| 2 | E-Mail | Text | Pflicht |
+| 3 | Website/LinkedIn | Text | **Optional — final entschieden** (Entscheidung 5, kein offener Punkt mehr) |
+| 4 | Coaching-Schwerpunkt | Freitext | Pflicht |
+| 5 | Arbeitest du bereits mit zahlenden Klient:innen? | Select, 4 Optionen | Pflicht |
+| 6 | Größte professionelle Herausforderung | Freitext | Pflicht |
+| 7 | Was suchst du in ono? | Freitext | Pflicht |
+| 8 | Existing Spend | Mehrfachauswahl (Checkboxen) | Pflicht (mind. 1 Auswahl) |
+| 9 | Zahlungsbereitschaft €290 | Single-Choice (Radio) | Pflicht |
 
-Consent-Checkbox bleibt unverändert. Kein zusätzliches Research-Feld über die 9 hinaus (Auftrag explizit: „Keine weiteren Research-Fragen hinzufügen").
+**Präzisierung (Entscheidung 5):** Das Formular hat **9 Bewerbungs-/Validation-Felder plus die bestehende, erforderliche Consent-/Datenschutz-Checkbox** — die Checkbox zählt nicht als 10. Bewerbungsfeld, ist aber weiterhin Pflicht. Diese Formulierung ersetzt „genau 9 Felder" überall im Plan (siehe Y).
 
-**Technisch:** Feld 5 wird von `<select>` mit 2 Optionen auf 4 Optionen erweitert (kleine Änderung). Felder 8/9 sind neue Formularabschnitte — Feld 8 braucht eine Checkbox-Gruppe (aktuell nur einzelne Checkbox im Consent vorhanden, neues Pattern), Feld 9 eine Radio-Gruppe (aktuell keine Radios im Formular — neues, aber triviales natives HTML-Pattern, kein neues Package). Formspree-Feldnamen für Mehrfachauswahl müssen als Array (`existingSpend[]`) angelegt werden — Formspree unterstützt das nativ.
+**UX-Regel Existing Spend (Entscheidung 5, neu):** Wird die Option „aktuell nichts davon" gewählt, darf sie nicht gleichzeitig mit anderen Spend-Kategorien aktiv sein — bei Auswahl von „aktuell nichts davon" werden alle anderen Checkboxen in der Gruppe deaktiviert/zurückgesetzt (und umgekehrt).
+
+**Technisch:** Feld 5 von `<select>` mit 2 auf 4 Optionen erweitert. Feld 8 braucht eine Checkbox-Gruppe (neues Pattern, plus die o. g. Exklusivitätsregel), Feld 9 eine native Radio-Gruppe. `existingSpend[]` als Array-Feldname, von Formspree nativ unterstützt.
+
+Consent-Checkbox bleibt unverändert. Kein zusätzliches Research-Feld über die 9 hinaus.
+
+**Datenschutz-Hinweis (Entscheidung 18):** Die neuen Felder (Existing Spend, Zahlungsbereitschaft) sind vor Launch datenschutzrechtlich zu prüfen — siehe Y, Launch-Prerequisites.
 
 ---
 
@@ -234,213 +247,243 @@ Consent-Checkbox bleibt unverändert. Kein zusätzliches Research-Feld über die
 
 Explizit **nicht** implementieren: eigenes Payment-System, Checkout im Formular, Payment-Provider-Integration im Code.
 
-**Empfohlene einfache V1-Lösung (rein operativ, außerhalb des Codes):** Ein gehosteter, no-code Zahlungslink (z. B. Stripe Payment Links oder vergleichbar) wird nach persönlicher Bestätigung per E-Mail verschickt — kein Checkout-Flow auf der Website, keine Webhook-Integration, kein neues Backend. Passt zu SSOT §31 („Member Administration: manuell") und §54 (Payment-Infrastruktur explizit V1-Non-Goal). Diese Empfehlung ist rein zur Einordnung gedacht — **keine Payment-Integration wird in diesem Auftrag oder den Folgephasen technisch umgesetzt.**
+**Empfohlene V1-Lösung (rein operativ, außerhalb des Codes):** Ein gehosteter, no-code Zahlungslink (z. B. Stripe Payment Links) wird nach persönlicher Bestätigung per E-Mail verschickt. Der Zahlungslink **muss dieselbe Preislogik verwenden wie die Website** — €290 einmalig zzgl. USt. (Entscheidung 17) — keine abweichende Preisangabe. Passt zu SSOT §31/§54. Keine Payment-Integration wird technisch umgesetzt.
 
 ---
 
 ## O. Success State
 
-Kein Router nur für eine Danke-Seite. Success State bleibt **innerhalb der bestehenden Seite**, exakt wie aktuell umgesetzt (`state.succeeded`-Zweig in `CoachApplicationForm.jsx` ersetzt das Formular inline).
+Kein Router nur für eine Danke-Seite. Success State bleibt innerhalb der bestehenden Seite (`state.succeeded`-Zweig in `CoachApplicationForm.jsx`, jetzt Teil von `ApplicationSection.jsx`).
 
 **Neue Headline:** „Danke – wir schauen uns deine Bewerbung persönlich an."
-**Neue Copy (sinngemäß):** passende Bewerbungen erhalten die nächsten Schritte; Platz wird erst nach Aufnahme verbindlich bestätigt; Zahlung erst danach.
-**Antwortzeit:** nur nennen, wenn operativ zuverlässig einhaltbar — **hier nicht spekulativ vorgeschlagen**, das ist eine reine Betriebsentscheidung von Sol/dir.
+**Neue Copy:** passende Bewerbungen erhalten die nächsten Schritte; Platz wird erst nach Aufnahme verbindlich bestätigt; Zahlung erst danach.
+**Antwortzeit:** nur nennen, wenn operativ zuverlässig einhaltbar — reine Betriebsentscheidung, hier nicht spekulativ vorgeschlagen.
 
 ---
 
 ## P. FAQ-Struktur
 
-Reduktion von aktuell 5 auf **6–7 Kernfragen**. Mapping alt → neu:
+6–7 Kernfragen. Mapping:
 
-| Neu | Alt (falls Vorlage vorhanden) |
-|---|---|
-| 1. Was ist ono genau? | neu, evtl. aus `mission`-Kerngedanke destilliert |
-| 2. Ist ono einfach eine WhatsApp-Gruppe? | neu — direkte Entkräftung eines wahrscheinlichen Einwands |
-| 3. Wer kann teilnehmen? | ≈ aktuelle „Muss ich bereits zertifizierter Health Coach sein?" (Wedge+Umbrella-Antwort bleibt inhaltlich verwendbar) |
-| 4. Wie viel Zeit sollte ich einplanen? | neu — beantwortet über die „ca. 4 Std./Monat"-Zahl aus der Founding-Cohort-Section |
-| 5. Was kostet die Founding Cohort? | neu — €290-Antwort inkl. Unverbindlichkeits-Hinweis |
-| 6. Bekomme ich über ono neue Klient:innen? | = aktuelle „Bekomme ich garantiert neue Klient:innen?" (Antwort bereits vorhanden, passt unverändert) |
-| 7. Wie geht es nach den acht Wochen weiter? | neu — ersetzt die entfernte Roadmap-Section (siehe C), Inhalt strikt nach Auftrag: Fortführung auf Basis realer Nutzung, kein Feature-Listing, keine Marketplace/AI/Matching-Aufzählung, Founding Members erfahren zuerst, ggf. besondere Founding-Konditionen bei Fortführung — **keine zukünftigen Monats-/Jahrespreise nennen** |
+| # | Frage | Antwort-Kern |
+|---|---|---|
+| 1 | Was ist ono genau? | destilliert aus Purpose-Sätzen (siehe L) |
+| 2 | Ist ono einfach eine WhatsApp-Gruppe? | direkte Entkräftung |
+| 3 | **Wer kann teilnehmen?** | **Entscheidung 1 — verbindlicher Wortlaut, ersetzt `ScopeNote.jsx` vollständig:** „ono richtet sich an Health Coaches mit unterschiedlichen Spezialisierungen – von Longevity, Ernährung und Fitness bis zu Stoffwechsel, Schlaf, Stress und Prävention. Auch selbstständige Ärzt:innen, Heilpraktiker:innen, Therapeut:innen und andere Health Professionals sind willkommen, wenn sie klientennah arbeiten und offen für interdisziplinären Austausch sind." |
+| 4 | Wie viel Zeit sollte ich einplanen? | ca. 4 Std./Monat (siehe I) |
+| 5 | Was kostet die Founding Cohort? | **€290 einmalig zzgl. USt.**, inkl. Unverbindlichkeits-Hinweis |
+| 6 | Bekomme ich über ono neue Klient:innen? | bestehende Antwort, unverändert |
+| 7 | Wie geht es nach den acht Wochen weiter? | ersetzt die Roadmap-Section; Fortführung auf Basis realer Nutzung, kein Feature-Listing, keine zukünftigen Preise |
 
-Aktuelle Frage „Welche Rolle spielt Evidence bei ono?" und „Wie werde ich Partner?" entfallen — Evidence ist über „Warum ono anders ist" abgedeckt, Partner-Frage entfällt, weil Partner nicht mehr auf dieser Seite lebt (Footer-Link genügt).
+Aktuelle Fragen „Welche Rolle spielt Evidence bei ono?" und „Wie werde ich Partner?" entfallen.
 
 ---
 
 ## Q. Final CTA / Footer
 
-**Final CTA (eigener Block nach FAQ):** Headline „Du möchtest professionelle Entwicklung nicht mehr allein organisieren?", CTA „Als Founding Member bewerben", darunter „8 Wochen · 24 Plätze · €290 einmalig". Startdatum nur ergänzen, wenn final bestätigt. Kein weiterer Fließtext.
+**Final CTA:** Headline „Du möchtest professionelle Entwicklung nicht mehr allein organisieren?", CTA „Als Founding Member bewerben" (führt zu `ApplicationSection.jsx`), darunter „8 Wochen · 24 Plätze · **€290 einmalig zzgl. USt.**" (Entscheidung 17). Startdatum nur ergänzen, wenn final bestätigt (siehe W).
 
-**Footer:** ono-Wortmarke, kurzer Marken-Satz, Impressum, Datenschutz, LinkedIn (**neu** — aktuell nicht im Footer vorhanden, braucht reale LinkedIn-URL), „Für Partner" (verlinkt neu auf `/partner`). Kein Roadmap-Link, keine Partnerangebote im Footer-Text, kein weiterer CTA.
+**Footer:** ono-Wortmarke, kurzer Marken-Satz, Impressum, Datenschutz, LinkedIn (URL noch offen, siehe W), „Für Partner" (verlinkt auf neue Partner-Seiten-URL, siehe S).
 
 ---
 
 ## R. Partner-Seiten-Informationsarchitektur
 
-Neue eigenständige Seite mit eigenem Zweck: **Partner gewinnen, die echten Member Value schaffen — nicht Reichweite/Werbung verkaufen.**
-
 Struktur:
-1. Eigener kompakter Header (ono-Logo, Link zurück zur Coach-Homepage, kein volles Coach-Nav-Menü nötig)
-2. Hero/Intro: „Relevanz und Nähe statt Reichweite." (bestehende Copy aus `partner.h2`/`partner.intro` wiederverwendbar)
-3. Wer ist ono / wer sind die Mitglieder (kurz — warum Health Coaches als professionelle Anwender relevant sind)
-4. Vier Use-Cases: Member Benefits · Educate · Learn · Pilot (bestehende `partner.pillars`-Struktur direkt wiederverwendbar, ggf. um „Member Benefits" als 5. bzw. umbenannten Punkt ergänzen — aktuell nur 4 Pillars ohne expliziten „Member Benefits"-Punkt)
-5. Welche Standards ono an Partner stellt (Member Value first / Education first, Sales second / Transparency always — direkt aus SSOT §33 übernehmbar)
-6. Wie eine Zusammenarbeit beginnt + `PartnerContactForm` (Formspree `meaqqpar`, bestehend, unverändert)
-7. Minimaler Footer (kann sich den Coach-Footer teilen oder eine reduzierte Variante sein)
+1. Eigener kompakter Header (ono-Logo, Link zurück zur Coach-Homepage)
+2. Hero/Intro: „Relevanz und Nähe statt Reichweite."
+3. Wer ist ono / wer sind die Mitglieder
+4. **Vier Use-Cases, final (Entscheidung 6 — korrigiert gegenüber Erstversion, kein fünfter Pillar):** Member Benefits · Educate · Learn · Pilot. „Relevant Access" ist in dieser Partner-IA kein eigener zusätzlicher Use Case.
+5. Welche Standards ono an Partner stellt (Member Value first / Education first, Sales second / Transparency always, SSOT §33)
+6. Wie eine Zusammenarbeit beginnt + `PartnerContactForm` (Formspree `meaqqpar`, unverändert)
+7. Minimaler Footer
 
 Explizit **nicht**: große Reach-Claims, Fake-Logowall, Advertising-Inventory-Sprache, Rabattplattform-Optik.
 
 ---
 
-## S. Technische Empfehlung für Coach-Seite + Partner-Seite
+## S. Technische Empfehlung für Coach-Seite + Partner-Seite (Entscheidung 8 — vollständig überarbeitet)
 
-**Bewertete Optionen:**
+Code-Architektur und Hosting-/URL-Architektur werden **getrennt** bewertet, wie gefordert. Vorherige pauschale Aussagen („Subdomain erfordert zwingend zwei Repos", „führt zwingend zu Design-Token-Drift", „Vite-Multi-Page ist automatisch prerendered") wurden entfernt — technisch nicht sauber, siehe Korrektur unten.
 
-| Kriterium | A) Subdomain, eigenes Deployment | B) Client-Side-Router (Pfad in derselben App) | C) Vite-Multi-Page (mehrere HTML-Entries, ein Repo/Deploy) | D) Andere |
-|---|---|---|---|---|
-| Technische Einfachheit | Mittel — zweites Vercel-Projekt, zweites `.vercel/project.json`, ggf. DNS-Setup | Niedrig — neue Dependency (`react-router` o. ä.), widerspricht der bestehenden „kein Router"-Architekturentscheidung | **Hoch** — reines Vite-Boardmittel (`build.rollupOptions.input`), keine neue Dependency | — |
-| Wartbarkeit | Niedrig — zwei Repos/Deployments oder Monorepo-Komplexität, Design-Token-Drift-Risiko | Mittel — ein Repo, aber Router-State/Bundle-Splitting-Komplexität für nur 2 Seiten unverhältnismäßig | **Hoch** — ein Repo, gemeinsame Komponenten/Tokens, minimal zusätzlicher Code | — |
-| Gemeinsames Branding | Muss aktiv synchron gehalten werden (zwei Build-Pipelines) | Trivial (eine App) | **Trivial** (gemeinsame Komponenten, ein Tailwind-Config) | — |
-| SEO | Subdomains werden von Suchmaschinen teils als separate Properties behandelt, Domain-Autorität teilt sich nicht automatisch | Pfad-basiert, aber SPA-Routing kann initiales SSR/Crawling erschweren (bei dieser Seitengröße vermutlich unkritisch, aber unnötiges Risiko) | **Pfad-basiert, statisch vorgerendert** (echtes HTML pro Seite) — beste SEO-Ausgangslage ohne Zusatzaufwand | — |
-| Deployment | Zwei Deployments, zwei Domains/Subdomain-DNS-Einträge nötig | Ein Deployment | **Ein Deployment**, eine Domain, zwei statische Pfade | — |
-| Spätere Domain-Migration (`ono.health`) | Sauber (Subdomain zieht mit um) | Sauber (Pfad bleibt Pfad) | **Sauber** — gebauter Output lässt sich bei Bedarf später 1:1 auf eine eigene Subdomain umziehen, ohne Architektur-Änderung | — |
-| Kein unnötiger Router | Erfüllt (kein Router nötig) | **Nicht erfüllt** — genau der Router, den SSOT §3/Plan.md §C bewusst ausschließen | Erfüllt | — |
+**Verifizierter aktueller Stand (gelesen, nicht angenommen):** Ein Vercel-Projekt (`ohc-landingpage`, `.vercel/project.json`: `projectId prj_qgyidNckVNEDAEBwta5kBsj1lm3m`), Custom Domain `openhealthclub.com` daran gebunden. Keine `vercel.json` im Repo. `vite.config.js` aktuell im Standard-Single-Entry-Zustand, keine Multi-Page-Konfiguration vorhanden.
 
-**Klare Empfehlung: Option C — Vite-Multi-Page-Setup.** Zwei HTML-Entry-Points im selben Repo (`index.html` für die Coach-Homepage, `partner/index.html` für die Partner-Seite), je mit eigenem schlankem `main.jsx`-Äquivalent (z. B. `src/main.jsx` + `src/partner-main.jsx`), aber gemeinsam genutzten Komponenten (`Header`/`Footer`-Varianten, `BrandMotif`, `PhotoPlaceholder`, Tailwind-Tokens, `LanguageContext`). Vercel serviert `dist/index.html` und `dist/partner/index.html` als zwei eigenständige statische Seiten — kein Router, keine neue Dependency, ein Deployment, eine Domain (`openhealthclub.com/partner`), spätere Subdomain-Migration (`partner.ono.health`) bleibt jederzeit möglich, ohne dass die Architektur sich ändert. Einzige neue Konfiguration: `vite.config.js` um `build.rollupOptions.input` erweitern (Standard-Vite-Feature, keine Library).
+### S.1 Code-Architektur (unabhängig von der Hosting-Frage)
 
----
+Ein gemeinsames Repo mit gemeinsam genutzten Brand-Tokens, Komponenten, i18n, Assets und Form-Patterns ist in jedem Hosting-Szenario sinnvoll — das ist keine Subdomain-vs-Pfad-Frage, sondern schlicht: kein zweites Repo, keine Duplizierung. **Vite Multi-Page** (`build.rollupOptions.input`, Standard-Vite-Feature, keine neue Dependency) bleibt die empfohlene schlanke technische Basis für zwei HTML-Entry-Points (`index.html`, `partner/index.html` bzw. äquivalent) im selben Repo, unabhängig davon, ob das Ergebnis später unter einem Pfad oder einer Subdomain ausgeliefert wird. Kein Router, egal welche Hosting-Variante gewählt wird.
 
-## T. Validierungs-Funnel & Messpunkte
+### S.2 Hosting / URL — getrennt bewertet
 
-Besucher → CTA → Bewerbung begonnen → Bewerbung abgeschlossen → qualifizierter Coach → €290 grundsätzlich akzeptiert → Aufnahme angeboten → Platz bestätigt → tatsächlich bezahlt → Onboarding → Peer Circles/Sessions besucht → wiederkehrend aktiv → möchte nach 8 Wochen bleiben → empfiehlt weiter.
+| Option | Beschreibung | Bewertung |
+|---|---|---|
+| `/partner`-Pfad | Zweiter statischer Entry-Point im selben Vercel-Deployment, ausgeliefert unter `openhealthclub.com/partner` | Technisch am einfachsten, sofort mit dem verifizierten Setup umsetzbar, kein DNS-/Domain-Aufwand |
+| `partner.openhealthclub.com` | Eigene Subdomain, gleiches Repo/Deployment | **Strategisch ausdrücklich gewünscht** (Entscheidung 8). Technisch bei Vercel grundsätzlich möglich (mehrere Custom Domains lassen sich demselben Projekt zuordnen), aber die konkrete Umsetzung für „eine Subdomain zeigt gezielt auf den `/partner`-Build-Output desselben Deployments" ist **nicht abschließend verifiziert** — vermutlich über eine zusätzliche Vercel-Konfiguration (Domain-Zuordnung + Rewrite/Middleware) lösbar, ohne zweites Repo und ohne Router. Muss vor Umsetzung in einer kurzen technischen Spike-Phase geprüft werden (siehe X), keine Behauptung ohne diese Verifikation. |
+| `partner.ono.health` (später) | Bei künftiger Domain-Migration | Gleiche technische Grundfrage wie oben, zeitlich nachgelagert |
 
-| Schritt | Direkt durch Website beeinflusst? |
-|---|---|
-| Besucher → CTA-Klick | **Ja** — Hero/Section-Copy, CTA-Platzierung/-Häufigkeit |
-| Bewerbung begonnen → abgeschlossen | **Ja** — Formularlänge (9 Felder), Feldreihenfolge, Microcopy zur Unverbindlichkeit |
-| Qualifizierter Coach | **Teilweise** — Fit/Nicht-Fit-Block auf der Website steuert Selbstselektion vorab; tatsächliche Qualifikation erfolgt manuell/operativ |
-| €290 grundsätzlich akzeptiert | **Teilweise** — Feld 9 im Formular misst es direkt, aber die Akzeptanz selbst entsteht durch Preis-Framing auf der Seite (Founding-Cohort-Section) |
-| Aufnahme angeboten → Platz bestätigt → bezahlt | **Nein** — vollständig operativ/außerhalb der Website (E-Mail, Zahlungslink) |
-| Onboarding → aktiv → bleibt → empfiehlt weiter | **Nein** — operative Produktnutzung, nicht Website; misst sich in Notion/Tabelle/Community, nicht im Code |
-
-Die Website beeinflusst also direkt nur die ersten drei bis vier Schritte des Funnels; alles danach ist explizit **außerhalb** des Website-Scopes zu messen (Notion/Tabelle gemäß SSOT §31, kein Analytics-Tool geplant, siehe Plan.md/N).
+**Empfehlung:** Code-Architektur (S.1, Vite Multi-Page, ein Repo) jetzt festlegen — das ist unabhängig von der Hosting-Entscheidung sicher richtig. Hosting-Entscheidung (Pfad vs. Subdomain) strategisch in Richtung eigener Subdomain, aber technische Umsetzung erst nach einer kurzen Verifikations-Spike final spezifizieren (siehe X, Phase „Partner-Hosting-Spike"). Bis dahin ist `/partner` als technisch bereits abgesicherter Fallback nutzbar, falls die Subdomain-Umsetzung mehr Aufwand braucht als erwartet.
 
 ---
 
-## U. Notwendige SSOT-Änderungen (nur markiert, nicht umgeschrieben)
+## T. Validierungs-Funnel, Messpunkte & Partner-Benefit-Validation (Entscheidung 12, 13 — präzisiert)
 
-Gemäß Auftrag werden hier ausschließlich **Änderungsbedarfe benannt** — keine SSOT-Datei wird in diesem Schritt bearbeitet.
+### T.1 Funnel
 
-1. **§34 „Grundlegende UX-Entscheidung"** — widerspricht direkt diesem Auftrag: „Keine separate gleichwertige Coach- und Partner-Hauptseite für V1" muss revidiert werden, sobald diese Revision freigegeben wird.
-2. **§35 „Navigation"** — Nav-Liste und „Direkter Partnerzugang"-Absatz müssen komplett ersetzt werden (neue 4-Punkte-Nav, kein Partner-Anchor im Header mehr).
-3. **§37 „Primary CTA"** — aktueller Wortlaut „Teil des ono Netzwerks werden" müsste zu „Als Founding Member bewerben" geändert werden, falls dieser Auftrag freigegeben wird.
-4. **§40 „Schlanke Homepage-Struktur"** — die komplette 9-Punkte-Struktur muss durch die neue 12-Punkte-Struktur (Abschnitt E dieses Plans) ersetzt werden.
-5. **§26 „Day-1-Angebot: verbindlicher Scope"** — aktuell „ungefähr 6–8 Coaches" ohne feste Kadenz; muss um die neuen verbindlichen Founding-Cohort-Zahlen (6 Coaches, alle 2 Wochen, 75–90 Min, 2 Sessions/8 Wochen) ergänzt oder bewusst als „Cohort-1-spezifische Parameter" von einem allgemeineren Day-1-Modell abgegrenzt werden. **Offene Frage, siehe W.**
-6. **Komplett neue Sektion nötig: Founding-Cohort-Kommerzielles** — Preis (€290), Dauer (8 Wochen), Plätze (24), Bewerbungs-/Zahlungslogik existieren aktuell **nirgends** in der SSOT. Das ist die inhaltlich größte Neuerung dieses Auftrags.
-7. **Komplett neue Sektion nötig: Partner-Seiten-IA** — zwei-Seiten-Struktur (Coach-Homepage + `/partner`) muss als neue verbindliche Architekturentscheidung dokumentiert werden (ersetzt/ergänzt §34).
-8. **Komplett neue Sektion nötig: Team/Founder** — sobald reale Daten vorliegen, gehören Namen/Rollen/Bios in die SSOT (aktuell 0 Founder-Informationen vorhanden).
-9. **§8 „Primärer ICP"** — enthält aktuell nur positive Kriterien; der neue Nicht-Fit-Block (Abschnitt K) sollte als Gegenstück in der SSOT ergänzt werden.
-10. **Acceptance→Payment→Onboarding-Flow (Abschnitt N)** — aktuell nicht in der SSOT abgebildet (§31 kommt nahe, deckt Payment-Schritt aber nicht ab); sollte ergänzt werden.
-11. **§17 „Value Architecture" (CONNECT·GROW·KNOW·ACCESS)** — falls dieser Auftrag freigegeben wird, entfällt die Section auf der Seite; SSOT sollte explizit vermerken, ob die Value Architecture weiterhin als internes Framing gilt oder vollständig gestrichen wird. **Offene Frage, siehe W.**
-12. **`ScopeNote`/§7 „Founding Members / Fit"** — der neue, kleinere/optionale Wedge+Umbrella-Absatz (Abschnitt K) ist eine Abschwächung gegenüber der aktuell prominent platzierten `ScopeNote`-Section; falls freigegeben, muss die SSOT (Change Log vom 2026-08-31) um eine erneute Korrektur ergänzt werden. **Offene Frage, siehe W.**
-13. **Mission/Purpose (§10/§12)** — bleiben als Purpose/Mission-Statement strategisch gültig, werden aber nicht mehr als eigener Homepage-Block dargestellt; SSOT sollte vermerken, dass die Darstellung, nicht der Inhalt, sich ändert.
+Besucher → CTA → Bewerbung begonnen → Bewerbung abgeschlossen → qualifizierter Coach → €290 grundsätzlich akzeptiert → Aufnahme angeboten → Platz bestätigt → tatsächlich bezahlt → Onboarding → Peer Circles/Sessions besucht → wiederkehrend aktiv → bleibt nach 8 Wochen → empfiehlt weiter.
+
+| Schritt | Durch Website beeinflussbar | Aktuell technisch messbar (ohne Analytics) | Operative Messung |
+|---|---|---|---|
+| Besucher → CTA-Klick | Ja | **Nein** — ohne Analytics-Tool nicht sauber trackbar | — |
+| Bewerbung begonnen → abgeschlossen | Ja | **Nein** — Formularbeginn/-abbruch nicht sauber trackbar ohne Analytics | Formspree zeigt nur abgeschlossene Submissions |
+| Qualifizierter Coach | Teilweise (Fit/Nicht-Fit steuert Selbstselektion) | — | Manuell/operativ |
+| €290 grundsätzlich akzeptiert | Teilweise (Feld 9 misst direkt) | Ja — Formulardaten | Formspree-Auswertung |
+| Aufnahme → Platz bestätigt → bezahlt | Nein | — | E-Mail, Zahlungslink, operativ |
+| Onboarding → aktiv → bleibt → empfiehlt | Nein | — | Notion/Tabelle, operativ |
+
+**Wichtig (Entscheidung 12):** Ohne Analytics-Infrastruktur sind CTA-Klick, Formularbeginn und Formularabbruch **nicht automatisch sauber messbar**. Es wird **keine Analytics-Bibliothek nur wegen dieser Funnel-Betrachtung ergänzt** — V1 bleibt ohne Analytics-Library. Die relevanteren Validierungsdaten entstehen ohnehin über abgeschlossene Bewerbungen, deren Qualität, Zahlungsbereitschaft, tatsächliche Zahlung, Teilnahme, Retention und Weiterempfehlung — alles bereits ohne Analytics erfassbar.
+
+### T.2 Partner-Benefit-Validation (Entscheidung 13, neu)
+
+Nicht nur messen „wurden Partner-Vorteile genutzt?", sondern perspektivisch operativ erfassen:
+- Anteil der Mitglieder mit mindestens einer Benefit-Nutzung
+- tatsächliche Einlösungen
+- tatsächlich realisierte Ersparnis
+- wahrgenommener Nutzen
+- welche Partner-Angebote besonders relevant sind
+
+**Wichtig:** Nicht der theoretische Listenwert zählt als Member Value — ein Rabatt auf ein Produkt, das ohnehin nicht gekauft worden wäre, ist kein realer monetärer Member Value.
+
+**Zusätzlich getrennt evaluieren:** Ist ono primär wegen Network/Peer Circles/Sessions wertvoll, oder primär wegen Discounts? Partner-Vorteile sollen den Core Member Value verstärken, nicht fehlenden Netzwerk-/Peer-Value kaschieren. Diese Trennung ist rein operativ/nach Launch zu erheben, keine Code-Anforderung.
+
+---
+
+## U. Notwendige SSOT-Änderungen
+
+1. **§34 „Grundlegende UX-Entscheidung"** — „Keine separate gleichwertige Coach- und Partner-Hauptseite für V1" muss revidiert werden.
+2. **§35 „Navigation"** — Nav-Liste und „Direkter Partnerzugang"-Absatz komplett ersetzen.
+3. **§37 „Primary CTA"** — „Teil des ono Netzwerks werden" → „Als Founding Member bewerben".
+4. **§40 „Schlanke Homepage-Struktur"** — 9-Punkte-Struktur durch die neue 12-Punkte-Struktur (Abschnitt E) ersetzen.
+5. **§26 „Day-1-Angebot: verbindlicher Scope"** — **entschieden (Entscheidung 10):** klar trennen in dauerhafte Produktlogik (Network, kleine feste Peer Circles, Sessions, Partner-Vorteile — ohne feste Zahlen) und Founding-Cohort-1-spezifische Testparameter (6 Coaches/2 Wochen/75–90 Min/2 Sessions/8 Wochen/24 Plätze/€290). Beides als zwei getrennte Unterabschnitte in der SSOT führen.
+6. **Neue Sektion: Founding-Cohort-Kommerzielles** — Preis (**€290 zzgl. USt.**), Dauer, Plätze (Ziel/Max 24, nicht starr), Bewerbungs-/Zahlungslogik. Größte inhaltliche Neuerung.
+7. **Neue Sektion: Partner-Seiten-IA** — Zwei-Seiten-Struktur (Coach-Homepage + Partner-Seite, URL gemäß S final), vier Use-Cases final (Member Benefits · Educate · Learn · Pilot).
+8. **Neue Sektion: Team/Founder — schlank (Entscheidung 15, korrigiert gegenüber Erstversion):** Die SSOT muss **nicht** vollständige Founder-Bios, Portrait-Dateien oder LinkedIn-URLs speichern. In die SSOT gehört nur die strategische Aussage, dass Team/Founder-Trust Teil der Homepage ist und die persönliche Auswahl/Moderation/Weiterentwicklung (sofern operativ wahr) — konkrete Bio-/Asset-Daten gehören in Content-/Asset-Dateien (z. B. analog `photoAssets.js`), nicht in die SSOT.
+9. **§8 „Primärer ICP"** — Nicht-Fit-Block (Abschnitt K) als Gegenstück ergänzen.
+10. **Acceptance→Payment→Onboarding-Flow (Abschnitt N)** — ergänzen, inkl. einheitlicher Preislogik.
+11. **§17 „Value Architecture"** — **entschieden (nicht mehr offen):** bleibt als internes strategisches Framing in der SSOT vollständig bestehen, Homepage-Darstellung entfällt. SSOT-Formulierung entsprechend präzisieren (Konzept ≠ Homepage-Block).
+12. **`ScopeNote`/§7 „Founding Members / Fit"** — **entschieden (nicht mehr offen):** `ScopeNote`-Section entfällt vollständig, Inhalt lebt jetzt in FAQ-Frage 3 mit dem in P vorgegebenen Wortlaut. SSOT-Change-Log (2026-08-31) um diese Korrektur ergänzen.
+13. **Mission/Purpose (§10/§12)** — **entschieden (nicht mehr offen):** bleiben strategisch gültig, Darstellung wandert vollständig in die Team-Section als 1–2 kurze Sätze, keine eigene Homepage-Section mehr.
+14. **Neu:** Datenschutz-Prüfung für Existing-Spend-/Zahlungsbereitschafts-Felder als dokumentierter Launch-Schritt vermerken (siehe Entscheidung 18, Y).
 
 ---
 
 ## V. Notwendige Komponenten-/Dateiänderungen
 
 **Neu:**
-- `src/components/FoundingCohortSection.jsx`
-- `src/components/FitSection.jsx` (ersetzt `FoundingMembersSection.jsx`)
-- `src/components/TeamSection.jsx` (blockiert, siehe L)
+- `src/components/FoundingCohortSection.jsx` (ohne Formular)
+- `src/components/FitSection.jsx`
+- `src/components/ApplicationSection.jsx` (neu, eigenständig — enthält `CoachApplicationForm`)
+- `src/components/TeamSection.jsx` (mit Entwicklungs-Platzhaltern, kein Blocker)
 - `src/components/FaqSection.jsx`
 - `src/components/FinalCtaSection.jsx`
-- `partner/index.html` + `src/partner-main.jsx` + `src/PartnerApp.jsx` (oder vergleichbare Benennung)
+- Partner-Build-Entry (`partner/index.html` + `src/partner-main.jsx` + `src/PartnerApp.jsx` o. ä.)
 - `vite.config.js` — `build.rollupOptions.input`-Erweiterung
+- ggf. `vercel.json` bzw. Domain-Konfiguration, abhängig vom Ergebnis der S.2-Spike
 
 **Angepasst:**
-- `src/App.jsx` — neue Komposition gemäß Abschnitt E
-- `src/components/Header.jsx` — Nav-Items reduzieren
-- `src/components/Footer.jsx` — Partnerlink-Ziel, LinkedIn-Link ergänzen
-- `src/components/RealitySection.jsx` — Content-Update (6 gruppierte Themen + Abschlussgedanke)
-- `src/components/DayOneSection.jsx` → `HowOnoWorksSection.jsx` — Layout-Verhältnis Text/Bild umkehren, neue Infozeilen
-- `src/components/PrinciplesSection.jsx` — auf 3+2-Struktur reduzieren
-- `src/components/CoachApplicationForm.jsx` — 2 neue Felder, neuer Success-State-Text
-- `src/i18n/de.js` / `en.js` — umfassende Restrukturierung (siehe unten)
+- `src/App.jsx` — neue Komposition gemäß E
+- `src/components/Header.jsx`, `src/components/Footer.jsx`
+- `src/components/RealitySection.jsx`, `src/components/PrinciplesSection.jsx`
+- `src/components/DayOneSection.jsx` → `HowOnoWorksSection.jsx`
+- `src/components/CoachApplicationForm.jsx` — 2 neue Felder, Existing-Spend-Exklusivitätsregel, neuer Success-State-Text
+- `src/i18n/de.js` **und** `src/i18n/en.js` — vollständige Restrukturierung, **beide Sprachen parallel und vollständig** (Entscheidung 16, kein „EN folgt später" mehr)
 
-**Entfernt aus `App.jsx` (Dateien bleiben im Repo, nur ungemountet — kein Löschbedarf):**
-- `src/components/ValueArchitecture.jsx`
-- `src/components/FutureSection.jsx`
-- `src/components/MissionFaqSection.jsx` (durch `FaqSection`/`FinalCtaSection` ersetzt)
+**Nach Freigabe zu löschen (korrigiert gegenüber Erstversion — Entscheidung 16, „Git ist das Archiv"):**
+Statt Komponenten nur unverknüpft im Repo zu belassen, werden nach finaler Freigabe tatsächlich obsolete Komponenten und ihre i18n-Keys sauber gelöscht:
+- `src/components/ScopeNote.jsx` + `scopeNote`-i18n-Key
+- `src/components/FutureSection.jsx` + `future`-i18n-Key
+- `src/components/MissionFaqSection.jsx` (durch `FaqSection`/`FinalCtaSection` ersetzt) + `mission`-i18n-Key
+- `src/components/ValueArchitecture.jsx` + `valueArchitecture`-i18n-Key — **außer** eine Wiederverwendung auf der Partner-Seite wird während R/S final entschieden (siehe W); dann bleibt die Komponente, wandert aber zum Partner-Build.
 
 **Umziehen (Import-Ziel ändert sich von `App.jsx` zu `PartnerApp.jsx`):**
-- `src/components/PartnerSection.jsx`
-- `src/components/PartnerContactForm.jsx`
+- `src/components/PartnerSection.jsx`, `src/components/PartnerContactForm.jsx`
 
-**i18n-Restrukturierung (`de.js`):**
-- Entfernen/nicht mehr importieren: `valueArchitecture`, `future`, `mission`
-- Aufteilen: `founding` → `foundingCohort` + `fit`
-- Neu: `howItWorks` (oder Umbenennung von `dayOne`), `team`, `finalCta`
-- Erweitern: `coachForm` (2 neue Felder + Optionen), `faq` (neue Fragen/Antworten), `footer` (LinkedIn-Link)
-- Partner-Content (`partner`, `partnerForm`) bleibt bestehen, wird aber von der neuen `PartnerApp.jsx` importiert statt von `App.jsx`
-
----
-
-## W. Risiken / offene Entscheidungen
-
-1. **Team-Section-Blocker** (siehe L) — höchste Priorität, da sie den einzigen Punkt darstellt, der ohne externen Input überhaupt nicht startbar ist.
-2. **Startdatum „Oktober 2026"** — laut Auftrag selbst nur mit finaler Bestätigung zu verwenden; aktuell nicht bestätigt.
-3. **Value Architecture (CONNECT·GROW·KNOW·ACCESS) komplett streichen?** — Zielstruktur des Auftrags listet sie nicht, aber der Auftrag sagt das nirgends explizit („entfernen" wird nur für Partner-Section und Roadmap ausdrücklich genannt). Bevor `ValueArchitecture.jsx` aus `App.jsx` entfernt wird, sollte das mit Sol bestätigt werden — es ist meine Inferenz, kein expliziter Auftragspunkt.
-4. **Mission/Purpose-Absatz komplett streichen?** — gleiche Situation wie Punkt 3: nicht explizit genannt, aber in der neuen 12-Punkte-Struktur nicht vorhanden. Zur Bestätigung vorlegen statt automatisch umzusetzen.
-5. **Wedge+Umbrella-Abschwächung** — die aktuell prominente `ScopeNote`-Section (eigener Zweispalten-Block) vs. der im Auftrag gewünschte „kleine, optionale" Hinweis in Abschnitt K sind unterschiedlich stark gewichtet. Soll `ScopeNote.jsx` komplett aus dem Hauptflow entfernt und durch den kleineren Hinweis in `FitSection.jsx` ersetzt werden, oder bleibt sie zusätzlich bestehen? **Nicht im Auftrag spezifiziert — Rückfrage nötig.**
-6. **Website/LinkedIn-Pflichtfeld** — Empfehlung „optional" ausgesprochen (siehe M), aber Auftrag verlangt explizit eine Empfehlung, keine autonome Entscheidung — final bei Sol.
-7. **LinkedIn-Footer-Link** — Auftrag nennt „LinkedIn" im Footer, aktuell existiert keine ono-LinkedIn-URL im Projekt. Neuer Asset-/Info-Bedarf.
-8. **Day-1-Zahlen: generisch vs. Cohort-1-spezifisch** — sind „6 Coaches, alle 2 Wochen" das dauerhafte Peer-Circle-Modell oder nur die Testhypothese für Cohort 1? Wirkt sich darauf aus, wie „So funktioniert ono" (dauerhaft gültig) vs. „Founding Cohort" (Cohort-1-spezifisch) sprachlich sauber getrennt werden — aktuell im Auftrag an beiden Stellen nahezu identisch formuliert.
-9. **Partner-Seiten-Redundanz** — `ValueArchitecture.jsx`/CONNECT-GROW-KNOW-ACCESS könnte auf der Partner-Seite als „warum Health Coaches als professionelle Anwender relevant sind" wiederverwendbar sein (Abschnitt R, Punkt 3) — falls Punkt 3 dieses Abschnitts (Streichung von der Coach-Seite) bestätigt wird, lohnt sich das als Wiederverwendung statt Totalverwerfung.
-10. **Formspree-Konfiguration für neue Felder** — Mehrfachauswahl-Feld (`existingSpend[]`) muss im Formspree-Dashboard nicht separat konfiguriert werden (Formspree nimmt beliebige Feldnamen entgegen), aber die E-Mail-Benachrichtigungsvorlage sollte geprüft werden, damit Array-Werte lesbar ankommen — kleines operatives To-do, keine Code-Blockade.
+**i18n-Restrukturierung:**
+- Entfernen: `valueArchitecture`, `future`, `mission` (nach Löschung der Komponenten)
+- Aufteilen: `founding` → `foundingCohort` + `fit` + `application`
+- Neu: `howItWorks`, `team` (inkl. Purpose-Sätze), `finalCta`
+- Erweitern: `coachForm` (2 neue Felder + Optionen), `faq` (Frage 3 neu, Frage 7 neu), `footer` (LinkedIn-Link)
+- Partner-Content bleibt bestehen, wird von `PartnerApp.jsx` importiert
+- **Beide Sprachdateien (`de.js`/`en.js`) werden bei jedem Schritt parallel gepflegt** — kein Merge „DE zuerst, EN folgt"
 
 ---
 
-## X. Empfohlene Implementierungsphasen
+## W. Offene Punkte (nur noch echte, ungeklärte Fragen)
 
-Klein und unabhängig reviewbar, in empfohlener Reihenfolge:
+1. **Startdatum „Oktober 2026"** — nur mit finaler Bestätigung verwenden, aktuell nicht bestätigt.
+2. **LinkedIn-Footer-URL** — aktuell existiert keine ono-LinkedIn-URL im Projekt, wird für Q/Footer benötigt.
+3. **Value-Architecture-Wiederverwendung auf der Partner-Seite** — kleine Implementierungsfrage (nicht mehr strategisch offen, siehe C/U/V): Soll `ValueArchitecture.jsx`/CONNECT-GROW-KNOW-ACCESS auf der Partner-Seite als „warum Health Coaches als professionelle Anwender relevant sind" wiederverwendet werden? Falls ja, Komponente behalten und zum Partner-Build verschieben statt löschen.
+4. **Formspree-Konfiguration für `existingSpend[]`** — kein Code-Blocker, aber E-Mail-Benachrichtigungsvorlage im Formspree-Dashboard sollte geprüft werden, damit Array-Werte lesbar ankommen.
+5. **Partner-Subdomain-Technik-Spike (Entscheidung 8, siehe S.2)** — konkrete Vercel-Umsetzung für Domain-Zuordnung + Routing auf den `/partner`-Build-Output muss vor der finalen Hosting-Entscheidung verifiziert werden.
 
-1. **Navigation + Footer** — Header-Nav auf 4 Punkte kürzen, CTA-Text ändern, Footer-Partnerlink-Ziel vorbereiten (zeigt vorerst weiter auf `#fuer-partner`, bis Partner-Seite existiert).
-2. **Hero-Copy** — nach Sol-Entscheidung zu Abschnitt G: Subline/Trust-Line/CTA-Texte umsetzen.
-3. **Problem-Section** — `RealitySection.jsx` Content-Update (6 gruppierte Themen + Abschlussgedanke).
-4. **So-funktioniert-ono-Umbau** — `DayOneSection.jsx` → `HowOnoWorksSection.jsx`, Text/Bild-Verhältnis umkehren, neue Infozeilen, WhatsApp-Aussage.
+---
+
+## X. Implementierungsphasen
+
+1. **Navigation + Footer** — Header-Nav auf 4 Punkte kürzen, CTA-Text ändern, Footer-Partnerlink vorerst auf `#fuer-partner` bzw. Platzhalter-Ziel.
+2. **Hero-Copy** — Variante A final umsetzen (siehe G, keine Entscheidung mehr offen).
+3. **Problem-Section** — `RealitySection.jsx` Content-Update.
+4. **So-funktioniert-ono-Umbau** — `DayOneSection.jsx` → `HowOnoWorksSection.jsx`, Text/Bild-Verhältnis umkehren, Cohort-1-Parameter als illustratives Beispiel formulieren (siehe H).
 5. **Warum-ono-anders** — `PrinciplesSection.jsx` auf 3+2-Struktur reduzieren.
-6. **Vite-Multi-Page-Grundgerüst** — `vite.config.js` erweitern, leere `partner/index.html` + `PartnerApp.jsx`-Skelett anlegen, noch ohne Umzug des Contents (rein technische Vorbereitung, isoliert testbar).
-7. **Partner-Content-Umzug** — `PartnerSection.jsx`/`PartnerContactForm.jsx` in `PartnerApp.jsx` einbinden, aus `App.jsx` entfernen, Footer-Link auf `/partner` umstellen.
-8. **Founding-Cohort-Section (neu)** — Angebot/Preis/Auf-einen-Blick/CTA, inkl. Partner-Benefit-Zeile.
-9. **Fit/Nicht-Fit-Section** — `FoundingMembersSection.jsx` zu `FitSection.jsx` umbauen.
-10. **Bewerbungsformular-Erweiterung** — 2 neue Felder in `CoachApplicationForm.jsx`, neuer Success-State-Text.
-11. **FAQ + Final CTA** — `MissionFaqSection.jsx` in `FaqSection.jsx` + `FinalCtaSection.jsx` splitten, Fragenliste austauschen.
-12. **Roadmap-Entfernung** — `FutureSection.jsx`/`ValueArchitecture.jsx` aus `App.jsx` entfernen (erst nach Klärung der offenen Punkte W.3/W.4).
-13. **Team-Section** — nur sobald reale Founder-Daten vorliegen (separat, nicht blockierend für den Rest).
-14. **SSOT-Sync + QA** — SSOT gemäß Abschnitt U aktualisieren (erst nach Freigabe der jeweiligen Inhalte), vollständiger Responsive-/A11y-/Build-Durchlauf auf beiden Seiten.
+6. **ScopeNote-Entfernung + FAQ-Integration** — `ScopeNote.jsx` aus `App.jsx` entfernen, FAQ-Frage 3 mit dem in P vorgegebenen Wortlaut befüllen, `K` (Fit/Nicht-Fit) ohne Wedge+Umbrella-Absatz bauen.
+7. **Founding-Cohort-Section (neu, ohne Formular)** — Angebot/Preis (inkl. USt.)/Auf-einen-Blick/CTA/Partner-Benefit-Zeile als „Ausgewählte Partner-Vorteile".
+8. **Fit/Nicht-Fit-Section** — `FitSection.jsx`.
+9. **Team-Section (mit Platzhaltern)** — `TeamSection.jsx` inkl. Purpose-Sätze, Text-/Bild-/Rollen-Platzhalter, kein Blocker für den restlichen Rollout.
+10. **Bewerbung als eigene Section** — `ApplicationSection.jsx` mit `CoachApplicationForm`, 2 neue Felder, Existing-Spend-Exklusivitätsregel, neuer Success-State-Text.
+11. **FAQ + Final CTA** — `FaqSection.jsx` + `FinalCtaSection.jsx`, Preise mit USt. konsistent.
+12. **Roadmap-/Value-Architecture-Entfernung** — `FutureSection.jsx` und `ValueArchitecture.jsx` aus `App.jsx` entfernen (Value-Architecture-Wiederverwendung auf Partner-Seite vorher klären, siehe W.3).
+13. **Partner-Hosting-Spike** — Vercel-Domain-/Routing-Verifikation gemäß S.2, bevor die finale Partner-URL gesetzt wird.
+14. **Vite-Multi-Page-Grundgerüst + Partner-Content-Umzug** — `vite.config.js` erweitern, `PartnerSection.jsx`/`PartnerContactForm.jsx` in `PartnerApp.jsx`, Footer-Link auf finale Partner-URL.
+15. **DE/EN-Parität + Dead-Code-Cleanup** — beide Sprachdateien vollständig abgleichen, obsolete Komponenten/i18n-Keys gemäß V löschen.
+16. **Privacy-/Formspree-Review** — Datenschutzerklärung und tatsächliche Datenverarbeitung für die neuen Formularfelder prüfen (Entscheidung 18).
+17. **Partner-Benefits-Verifikation** — reale, bestätigte Partner-Angebote sicherstellen (Entscheidung 14).
+18. **SSOT-Sync + finale QA** — SSOT gemäß U aktualisieren, vollständiger Responsive-/A11y-/Build-Durchlauf auf beiden Seiten in DE und EN.
 
 ---
 
-## Y. Acceptance Criteria
+## Y. Acceptance Criteria & Launch Prerequisites
 
-- `npm run build` läuft fehlerfrei für beide Entry-Points (Coach-Homepage + Partner-Seite).
-- Coach-Homepage hat genau die 12 Blöcke aus Abschnitt E, in dieser Reihenfolge.
-- Partner-Section/-Formular existieren nicht mehr im Hauptflow der Coach-Homepage, sind aber über `/partner` vollständig funktionsfähig erreichbar.
+Bewusst getrennt (Entscheidung 21): Acceptance Criteria sind am Code/Build prüfbar und blockieren die Entwicklung. Launch Prerequisites sind inhaltlich/operativ und blockieren nur den Live-Gang, nicht die Entwicklung.
+
+### Acceptance Criteria (Development)
+
+- `npm run build` läuft fehlerfrei für beide Entry-Points.
+- Coach-Homepage hat genau die 12 Blöcke aus Abschnitt E, in dieser Reihenfolge — inkl. eigenständiger `ApplicationSection.jsx` (nicht Teil der Founding-Cohort-Section).
+- Kein `ScopeNote`-Block mehr im Hauptflow; Health-Professionals-Offenheit ausschließlich in FAQ-Frage 3 mit dem vorgegebenen Wortlaut.
+- Partner-Section/-Formular existieren nicht mehr im Hauptflow der Coach-Homepage, sind aber über die Partner-Seite vollständig funktionsfähig erreichbar.
 - Header-Nav enthält keine Links zu „Ausblick" oder „Für Partner" mehr.
-- Roadmap-Detailinhalt ist nur noch als eine FAQ-Antwort vorhanden, nicht als eigene Section.
-- Founding-Cohort-Section liest sich nicht wie ein Kursprodukt (keine Modul-Sprache, kein Kurs-CTA-Styling, keine Countdown-/Dringlichkeits-UI).
-- Team-Section wird **nicht** mit Platzhalter-Fotos/erfundenen Namen live gesetzt — bleibt technisch vorbereitet, bis reale Daten vorliegen.
-- Bewerbungsformular hat genau 9 Felder wie in Abschnitt M, inkl. Existing-Spend- und Zahlungsbereitschafts-Frage.
-- FAQ hat 6–7 Fragen, keine zusätzlichen ohne zwingenden Grund.
-- Partner-Vorteile erscheinen ausschließlich als Punkt innerhalb der Founding-Cohort-Section, nicht als eigene Section auf der Coach-Homepage.
-- Keine neue Dependency wurde installiert (insbesondere kein Router, kein Payment-SDK).
-- Alle in Abschnitt U gelisteten SSOT-Änderungen sind zum Zeitpunkt des Live-Gangs entweder umgesetzt oder bewusst zurückgestellt und dokumentiert — nicht stillschweigend inkonsistent.
+- Founding-Cohort-Section liest sich nicht wie ein Kursprodukt (keine Modul-Sprache, kein Kurs-CTA-Styling, keine Countdown-UI).
+- Partner-Vorteile erscheinen als „Ausgewählte Partner-Vorteile" ausschließlich innerhalb der Founding-Cohort-Section, nicht als „ono Access" gebrandet und nicht als eigene Section.
+- Partner-Seite hat genau vier Use-Cases (Member Benefits · Educate · Learn · Pilot), keinen fünften Pillar.
+- Bewerbungsformular hat **9 Bewerbungs-/Validation-Felder plus die erforderliche Consent-/Datenschutz-Checkbox** (nicht „genau 9 Felder").
+- Existing-Spend-Feld erzwingt die Exklusivitätsregel für „aktuell nichts davon".
+- Alle Preisangaben lauten konsistent „€290 einmalig zzgl. USt.".
+- Team-Section ist im Build vorhanden (mit Platzhaltern zulässig), technisch fertig integriert.
+- DE- und EN-i18n-Dateien haben zu jedem Zeitpunkt dieselben Keys, keine fehlenden Übersetzungen.
+- Keine neue Dependency wurde installiert (kein Router, kein Payment-SDK, keine Analytics-Library).
+- Alle in U gelisteten SSOT-Änderungen sind zum Zeitpunkt des Live-Gangs entweder umgesetzt oder bewusst zurückgestellt und dokumentiert.
+
+### Launch Prerequisites (vor Live-Gang, kein Entwicklungs-Blocker)
+
+- **Team-Section:** reale Founder-Inhalte (Portrait, Name, Rolle, 1–2 Sätze) ersetzen alle Platzhalter — keine Platzhalter/erfundenen Personen live.
+- **Partner-Vorteile:** tatsächlich bestätigte, relevante Partner-Angebote vorhanden — keine Fake-Partner, keine Wunschpartner (Entscheidung 14).
+- **Privacy-Review:** Datenschutzerklärung, Formspree-Verarbeitung und ggf. AVV/internationale Übermittlung für die neuen Bewerbungsfelder (Existing Spend, Zahlungsbereitschaft) geprüft und korrekt abgebildet (Entscheidung 18).
+- **LinkedIn-URL:** reale ono-LinkedIn-URL für den Footer vorhanden.
+- **Startdatum:** nur live, wenn final bestätigt.
 
 ---
 
-## Z. Genau ein empfohlener nächster Schritt
+## Z. Nächster Schritt
 
-**Plan-Review und ausdrückliche Freigabe durch Sol/dich** — insbesondere die Hero-Varianten-Entscheidung (Abschnitt G) und die offenen Punkte in Abschnitt W (v. a. Value-Architecture-Streichung, Mission-Absatz-Streichung, ScopeNote-Abschwächung). Erst danach beginnt die Umsetzung mit der kleinsten, risikoärmsten Phase (Phase 1 – Navigation + Footer, siehe X).
+**Review und ausdrückliche Freigabe der konsolidierten Fassung durch Sol/dich.** Die einzigen verbleibenden offenen Punkte stehen in Abschnitt W (Startdatum, LinkedIn-URL, Value-Architecture-Partner-Wiederverwendung, Formspree-Array-Konfiguration, Partner-Subdomain-Technik-Spike) — keiner davon blockiert den Start von Phase 1. Nach Freigabe beginnt die Umsetzung mit der kleinsten, risikoärmsten Phase (Phase 1 — Navigation + Footer, siehe X).
 
 ---
 

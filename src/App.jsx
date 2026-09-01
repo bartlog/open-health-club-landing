@@ -2,13 +2,14 @@ import React from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import RealitySection from './components/RealitySection'
-import ValueArchitecture from './components/ValueArchitecture'
-import DayOneSection from './components/DayOneSection'
+import HowOnoWorksSection from './components/HowOnoWorksSection'
 import PrinciplesSection from './components/PrinciplesSection'
-import FutureSection from './components/FutureSection'
-import FoundingMembersSection from './components/FoundingMembersSection'
-import PartnerSection from './components/PartnerSection'
-import MissionFaqSection from './components/MissionFaqSection'
+import FoundingCohortSection from './components/FoundingCohortSection'
+import FitSection from './components/FitSection'
+import TeamSection from './components/TeamSection'
+import ApplicationSection from './components/ApplicationSection'
+import FaqSection from './components/FaqSection'
+import FinalCtaSection from './components/FinalCtaSection'
 import Footer from './components/Footer'
 import LegalModal, { useLegalModal } from './components/LegalModal'
 import { useLanguage } from './context/LanguageContext'
@@ -31,13 +32,14 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <RealitySection />
-        <ValueArchitecture />
-        <DayOneSection />
+        <HowOnoWorksSection />
         <PrinciplesSection />
-        <FutureSection />
-        <FoundingMembersSection />
-        <PartnerSection />
-        <MissionFaqSection />
+        <FoundingCohortSection />
+        <FitSection />
+        <TeamSection />
+        <ApplicationSection />
+        <FaqSection />
+        <FinalCtaSection />
       </main>
 
       <Footer onOpenLegal={legal.openTab} />

@@ -3,11 +3,11 @@ import { Menu, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 
 const NAV_ITEMS = [
-  { key: 'warumOno', href: '#warum-ono' },
-  { key: 'fuerCoaches', href: '#fuer-coaches' },
-  { key: 'ausblick', href: '#ausblick' },
-  { key: 'fuerPartner', href: '#fuer-partner' },
-  { key: 'ueberUns', href: '#ueber-uns' },
+  { key: 'soFunktioniertOno', href: '#so-funktioniert-ono' },
+  { key: 'foundingCohort', href: '#founding-cohort' },
+  { key: 'fuerWen', href: '#fuer-wen' },
+  { key: 'faq', href: '#faq' },
+  { key: 'uberOno', href: '#team' },
 ]
 
 export default function Header() {
@@ -18,7 +18,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-paper/95 backdrop-blur">
       <div className="max-w-content mx-auto flex h-16 items-center justify-between px-6 sm:h-20">
         <a href="#top" className="shrink-0">
-          <img src="/brand/ono-logo-full.png" alt="ono health" className="h-7 w-auto sm:h-8" />
+          <img src="/brand/variants/ono-logo-full-signalclay.png" alt="ono health" className="h-7 w-auto sm:h-8" />
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
@@ -34,7 +34,7 @@ export default function Header() {
         </nav>
 
         <a
-          href="#fuer-coaches"
+          href="#bewerbung"
           className="hidden items-center rounded-btn bg-ink px-5 py-2.5 font-body text-sm font-medium text-paper transition-colors hover:bg-mutedInk lg:inline-flex"
         >
           {tr.nav.cta}
@@ -69,7 +69,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="#fuer-coaches"
+            href="#bewerbung"
             onClick={() => setOpen(false)}
             className="mb-4 mt-2 inline-flex items-center justify-center rounded-btn bg-ink px-5 py-3 font-body text-sm font-medium text-paper transition-colors hover:bg-mutedInk"
           >

@@ -8,11 +8,29 @@ import BrandMotif from './BrandMotif'
  * echtes Foto vorliegt, reicht `src` (+ `alt`) — Layout/Aspect-Ratio/object-fit bleiben
  * unverändert.
  */
-export default function PhotoPlaceholder({ label, aspect = '4 / 3', focal = 'center', src, alt = '', className = '' }) {
+export default function PhotoPlaceholder({
+  label,
+  aspect = '4 / 3',
+  focal = 'center',
+  src,
+  alt = '',
+  className = '',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
+}) {
   if (src) {
     return (
       <div className={`overflow-hidden rounded-media ${className}`} style={{ aspectRatio: aspect }}>
-        <img src={src} alt={alt} className="h-full w-full object-cover" style={{ objectPosition: focal }} />
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover"
+          style={{ objectPosition: focal }}
+          loading={loading}
+          decoding={decoding}
+          fetchpriority={fetchPriority}
+        />
       </div>
     )
   }

@@ -10,8 +10,8 @@ Technische Vorgaben für alle Platzhalter: fester Aspect Ratio (kein Layout Shif
 
 ## 1. Hero — höchste Priorität
 
-**Status:** ✅ eingebaut (echtes Foto) in `src/components/Hero.jsx`
-**Dateiname:** `hero-health-coach.jpg` (`public/photos/`)
+**Status:** ✅ eingebaut (echtes Foto) in `src/components/Hero.jsx`, ausgetauscht 2026-08-30 — zeigt jetzt drei Health Coaches im kollegialen Austausch statt Coach/Klient:in
+**Dateiname:** `hero-peers.jpg` (`public/photos/`)
 **Aspect Ratio:** 4:3 (Querformat)
 **Position:** Große Fotofläche rechts neben der Hero-Copy auf Desktop (leicht vertikal versetzt, `lg:translate-y-6`), unterhalb der CTA-Zone auf Mobile (natürliche Dokumentreihenfolge, kein zusätzliches CSS nötig). Vom offenen ono-Kreis-Motiv an der unteren linken Ecke leicht überlagert/gerahmt (`BrandMotif`, `text-signalClay/30`, dekorativ, `aria-hidden`).
 
@@ -38,8 +38,8 @@ Kleine Gruppe von ca. 5–7 professionellen Health Coaches in einem echten Gespr
 
 ## 3. ono Sessions / Professional Development
 
-**Status:** ✅ eingebaut (echtes Foto) in `src/components/DayOneSection.jsx`
-**Dateiname:** `ono-session.jpg` (`public/photos/`)
+**Status:** ⛔ wieder entfernt (2026-08-31) — als kleines Thumbnail neben dem großen Peer-Circles-Foto wirkte es als Fremdkörper statt als ruhige Ergänzung; `ono Sessions` kommuniziert jetzt rein über Text. Datei bleibt ungenutzt unter `public/photos/sessions-online.jpg`, bei Bedarf jederzeit wieder einbaubar (nur `src`/`alt` in `photoAssets.js` + `<PhotoPlaceholder>` in `DayOneSection.jsx` ergänzen).
+**Dateiname:** `sessions-online.jpg` (`public/photos/`, aktuell unreferenziert)
 **Aspect Ratio:** 4:3 (kleiner als das Peer-Circles-Foto)
 **Position:** Sekundäre Fotofläche im Sessions-Bereich oder direkt angrenzend, innerhalb von `DayOneSection` (Phase D).
 

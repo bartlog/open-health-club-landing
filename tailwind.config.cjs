@@ -21,8 +21,8 @@ module.exports = {
         body: ['"Geist"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
-        content: '80rem',   // 1280px
-        reading: '42.5rem', // 680px
+        content: '90rem',   // 1440px (+12.5% ggü. vorherigen 1280px, siehe SSOT Change Log 2026-08-31)
+        reading: '42.5rem', // 680px — bewusst unverändert, hält optimale Zeilenlänge unabhängig von der Content-Breite
       },
       spacing: {
         // Section-Abstände, dreistufig (konsolidierte Tokens statt Einzelwerte):

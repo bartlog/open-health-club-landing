@@ -24,7 +24,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
             <a
-              href="#fuer-coaches"
+              href="#bewerbung"
               className="inline-flex w-full items-center justify-center rounded-btn bg-ink px-7 py-3.5 font-body font-medium text-paper transition-colors hover:bg-mutedInk sm:w-auto"
             >
               {primaryCta}
@@ -40,11 +40,8 @@ export default function Hero() {
           <p className="mt-6 font-body text-sm text-mutedInk">{supportingLine}</p>
         </div>
 
-        {/* Bildbrief (voll): docs/photo-assets.md#1-hero. Kurzfassung: editoriales,
-            authentisches Foto einer/eines Health Coach in ruhiger, moderner Gesprächs-/
-            Arbeitssituation, natürliches Licht, europäisches Umfeld, warm & glaubwürdig.
-            Keine Yoga-/Fitness-Ästhetik, keine Arztpraxis, kein SaaS-Laptop-Stockfoto,
-            kein Handshake-Motiv. Geplanter Dateiname: hero-health-coach.jpg. */}
+        {/* Reales Foto seit 2026-08-30: drei Health Coaches im kollegialen Austausch
+            (ersetzt das frühere Coach-Klient:in-Foto). Bildbrief (Legacy): docs/photo-assets.md#1-hero. */}
         <div className="relative lg:translate-y-6">
           <BrandMotif
             size={260}
@@ -57,6 +54,9 @@ export default function Hero() {
             focal={photoAssets.hero.focal}
             src={photoAssets.hero.src}
             alt={photoAssets.hero.alt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full"
           />
         </div>

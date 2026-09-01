@@ -54,9 +54,16 @@ export default function PartnerContactForm({ hideTitle = false }) {
 
         <div className="sm:col-span-2">
           <label htmlFor="partner-collaborationType" className={labelClass}>{f.collaborationType}</label>
-          <select id="partner-collaborationType" name="collaborationType" className={inputClass}>
+          <select
+            id="partner-collaborationType"
+            name="collaborationType"
+            required
+            defaultValue=""
+            className={inputClass}
+          >
+            <option value="" disabled>{f.collaborationTypePlaceholder}</option>
             {f.collaborationOptions.map((opt) => (
-              <option key={opt}>{opt}</option>
+              <option key={opt} value={opt}>{opt}</option>
             ))}
           </select>
         </div>

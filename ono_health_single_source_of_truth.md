@@ -11,6 +11,19 @@
 
 ---
 
+## Change Log
+
+Wird bei jeder Live-Änderung, die von dieser Spezifikation abweicht, unmittelbar nachgeführt (Ergänzung/Korrektur, nicht rückwirkend umformuliert).
+
+- **2026-08-28** — `Muted Ink` von `#68716C` auf `#5E6661` geändert (WCAG-AA-Kontrast-Fix, siehe Abschnitt „Muted Ink"), inkl. neuer verbindlicher Regel zur Verwendung.
+- **2026-08-31** — Themen-Liste in Abschnitt „Health Coaching endet nicht beim Coaching" (unten) aktualisiert: `AI`/`Tools` zu `AI und andere Tools` zusammengeführt, `Positionierung` → `Positionierung und Sichtbarkeit`, `Pricing` → `Angebotsvarianten und Preismodelle`, `Rechtliche Sicherheit` ergänzt, Reihenfolge angepasst.
+- **2026-08-31** — Abschnitt „7. Founding Members / Fit" ergänzt: Wedge+Umbrella-Logik dokumentiert — Health Coaches bleiben primäre/kommunikative Zielgruppe (Hero/Positionierung unverändert), zusätzlich explizite Offenheit für angrenzende selbstständige Health Professionals bei passender Arbeitsweise/Haltung. Live umgesetzt als neuer editorialer Textblock „Unterschiedliche Spezialisierungen. Ein gemeinsamer Anspruch." oberhalb der Founding-Member-Kriterienliste, plus leichte Öffnung der FAQ-Antwort „Muss ich bereits zertifizierter Health Coach sein?".
+- **2026-08-31** — Wedge+Umbrella-Botschaft zusätzlich früher auf der Seite platziert: neuer, ruhiger Editorial-Hinweis (2 kurze Absätze, kein Card/Chip-Look) zwischen „3. Warum ono / Value Architecture" und „So erlebst du ono" (Day-1). Founding-Members-Block „Unterschiedliche Spezialisierungen…" dafür gekürzt (Spezialisierungen jetzt als ruhige Inline-Reihe statt ausformulierter Aufzählung, Redundanz vermieden). Zusätzlich: Sessions-Foto in Day-1 wieder entfernt (wirkte als kleines Thumbnail wie ein Fremdkörper neben dem großen Peer-Circles-Foto) — `ono Sessions` kommuniziert jetzt rein textlich, siehe `docs/photo-assets.md`.
+- **2026-08-31** — Editorial-Hinweis (siehe oben) um kleine Headline „Health Coaching, bewusst weit gedacht." ergänzt, Copy leicht präzisiert (jetzt explizit „ono richtet sich an Health Coaches mit unterschiedlichen Spezialisierungen…" als Einstieg).
+- **2026-08-31** — Editorial-Hinweis von zentriert auf Zweispalten-Komposition umgestellt (Headline links, Copy rechts, wie RealitySection/PrinciplesSection), vertikales Padding reduziert, damit er sich ins bestehende Editorial-Grid einfügt statt isoliert zu wirken. Copy final: „Auch selbstständige Ärzt:innen, Heilpraktiker:innen, Therapeut:innen und andere Health Professionals sind willkommen…" (statt „Gleichzeitig ist das Netzwerk offen für…").
+
+---
+
 # 1. Ausgangslage
 
 ono health baut zunächst ein professionelles Netzwerk für Health Coaches auf und entwickelt daraus perspektivisch ein breiteres Health Ecosystem.
@@ -906,13 +919,13 @@ Mögliche Botschaft:
 
 Themen:
 
-- Positionierung
+- Positionierung und Sichtbarkeit
 - Kundengewinnung
-- Pricing
-- Studien einordnen
-- AI
-- Tools
+- Angebotsvarianten und Preismodelle
+- Rechtliche Sicherheit
+- AI und andere Tools
 - Kooperationen
+- Studien einordnen
 - fachlich dranbleiben
 
 ## 3. Warum ono / Value Architecture
@@ -943,7 +956,7 @@ Klar markierter Zukunftsbereich:
 Knowledge, Evidence-Formate, Experts, Access, Visibility und Marketplace gehören hierhin.
 
 ## 7. Founding Members / Fit
-Für wen ono gedacht ist und welche Haltung Mitglieder mitbringen sollten.
+Für wen ono gedacht ist und welche Haltung Mitglieder mitbringen sollten. Health Coaches bleiben die primäre, kommunikative Zielgruppe (§ oben) — zusätzlich ausdrücklich offen für angrenzende selbstständige Health Professionals (z.B. Ärzt:innen, Heilpraktiker:innen, Therapeut:innen aus Longevity, Ernährung, Fitness, Stoffwechselgesundheit, Gewichtsmanagement, Schlaf, Stress, Women's Health, Prävention u.a.), sofern klientennahe Arbeitsweise und Haltung passen. Kein Umstieg auf „Health Professionals" als Oberkategorie — Wedge (Health Coaches) + Umbrella (verwandte Professionals), nicht Ersatz. Siehe Change Log 2026-08-31.
 
 Primary CTA.
 
